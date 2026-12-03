@@ -2,60 +2,25 @@
   <div>
     <header>
       <div class="container">
-        <h1>Your Hand</h1>
-
-        <div
-          id="QuickModeSwitcher"
-          class="btn-group m-r"
-        >
-          <button
-            :class="{ active: mode === 'simple' }"
-            @click="switchMode('simple')"
-          >
-            Simple
-          </button>
-          <button
-            :class="{ active: mode === 'advanced' }"
-            @click="switchMode('advanced')"
-          >
-            Advanced
-          </button>
+        <h1>Calcolatore Mahjong</h1>
+        <div id="QuickModeSwitcher" class="btn-group m-r">
+          <button :class="{ active: mode === 'simple' }" @click="switchMode('simple')">Semplificato</button>
+          <button :class="{ active: mode === 'advanced' }" @click="switchMode('advanced')">Completo</button>
         </div>
 
-        <button @click="reset">
-          Reset
-        </button>
-
-        <button
-          class="text"
-          style="font-size: 1.3rem;"
-          title="Modify ruleset configuration"
-          @click="rulesetConfigurationModal = true"
-        >
+        <button @click="reset">Reset</button>
+        <button class="text" style="font-size: 1.3rem;" title="Modifica configurazione regole" @click="rulesetConfigurationModal = true">
           <font-awesome-icon :icon="settingsIcon" />
         </button>
       </div>
     </header>
 
     <main>
-      <advanced-calculator-component
-        v-if="mode === 'advanced'"
-        :ruleset="ruleset"
-      />
-      <simple-calculator-component
-        v-if="mode === 'simple'"
-        :ruleset="ruleset"
-      />
+      <advanced-calculator-component v-if="mode === 'advanced'" :ruleset="ruleset" />
+      <simple-calculator-component v-if="mode === 'simple'" />
     </main>
 
-    <configuration-modal-component
-      :open="rulesetConfigurationModal"
-      :ruleset="ruleset"
-      :mode="mode"
-      @updateRuleset="updateRuleset"
-      @updateMode="switchMode"
-      @close="rulesetConfigurationModal = false"
-    />
+    <configuration-modal-component :open="rulesetConfigurationModal" :ruleset="ruleset" :mode="mode" @updateRuleset="updateRuleset" @updateMode="switchMode" @close="rulesetConfigurationModal = false" />
   </div>
 </template>
 

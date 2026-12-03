@@ -1,12 +1,8 @@
 <template>
-  <modal-base-component
-    :open="open"
-    title="Configuration"
-    @close="$emit('close')"
-  >
+  <modal-base-component :open="open" title="Configurazione" @close="$emit('close')">
     <div class="ruleset-configuration-layout">
       <h1 class="m-b">
-        Calculator Mode
+        Metodo di Calcolo
       </h1>
 
       <div class="btn-group">
