@@ -17,7 +17,7 @@
 
     <main>
       <advanced-calculator-component v-if="mode === 'advanced'" :ruleset="ruleset" />
-      <simple-calculator-component v-if="mode === 'simple'" />
+      <simple-calculator-component v-if="mode === 'simple'" :ruleset="ruleset" />
     </main>
 
     <configuration-modal-component :open="rulesetConfigurationModal" :ruleset="ruleset" :mode="mode" :locale="locale" @updateRuleset="updateRuleset" @updateMode="switchMode" @updateLocale="switchLocale" @close="rulesetConfigurationModal = false" />

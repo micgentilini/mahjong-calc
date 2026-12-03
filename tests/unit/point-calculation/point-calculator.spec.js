@@ -5,6 +5,34 @@ import Hand from '@/core/hand'
 import dealerScoreFixture from './../../fixtures/dealer-score-fixture.json'
 import nonDealerScoreFixture from './../../fixtures/non-dealer-score-fixture.json'
 
+describe('given the base points exceed the 1000 limit', () => {
+  const sut = new PointCalculator()
+
+  test('dealer doubles the capped base points to 2000', () => {
+    const hand = new Hand({ seatWind: 'east', winningType: 'tsumo' })
+    const result = sut.calculate(hand, 30, 6)
+    expect(result).toStrictEqual({ nonDealer: 2000 })
+  })
+
+  test('non-dealer doubles the dealer share but caps other shares at 1000', () => {
+    const hand = new Hand({ seatWind: 'south', winningType: 'tsumo' })
+    const result = sut.calculate(hand, 30, 6)
+    expect(result).toStrictEqual({ dealer: 2000, nonDealer: 1000 })
+  })
+
+  test('dealer ron doubles the capped base points', () => {
+    const hand = new Hand({ seatWind: 'east', winningType: 'ron' })
+    const result = sut.calculate(hand, 30, 6)
+    expect(result).toStrictEqual({ discard: 2000 })
+  })
+
+  test('non-dealer ron uses the capped base points', () => {
+    const hand = new Hand({ seatWind: 'south', winningType: 'ron' })
+    const result = sut.calculate(hand, 30, 6)
+    expect(result).toStrictEqual({ discard: 1000 })
+  })
+})
+
 describe('given the hand was won by tsumo by the dealer', () => {
   const hand = new Hand({ seatWind: 'east', winningType: 'tsumo' })
 

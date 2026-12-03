@@ -6,35 +6,12 @@ class PointCalculator {
 
   calculate (hand, fu, han, yakuman) {
     if (yakuman > 0) return getPointForYakuman(hand, yakuman)
-    if (han >= 13 && !this.kazoeYakumanAsSanbaiman) return getPointForYakuman(hand, 1)
-    if (han >= 13 && this.kazoeYakumanAsSanbaiman) return getPointForSanbaiman(hand)
-    if (han >= 11) return getPointForSanbaiman(hand)
-    if (han >= 8) return getPointForBaiman(hand)
-    if (han >= 6) return getPointForHaneman(hand)
-    if (han === 5 || (this.kiriageMangan && canBeRoundUpToMangan(fu, han))) return getPointForMangan(hand)
-    if ((han === 3 && fu > 60) || (han === 4 && fu > 30)) return getPointForMangan(hand)
     return getPointFromManualCalculation(hand, fu, han)
   }
 }
 
-function canBeRoundUpToMangan (fu, han) {
-  return (han === 4 && fu === 30) || (han === 3 && fu === 60)
-}
-
 function getPointForYakuman (hand, yakuman) {
   return multiplyBy(yakuman, multiplyBy(4, (getPointForMangan(hand))))
-}
-
-function getPointForSanbaiman (hand) {
-  return multiplyBy(3, getPointForMangan(hand))
-}
-
-function getPointForBaiman (hand) {
-  return multiplyBy(2, getPointForMangan(hand))
-}
-
-function getPointForHaneman (hand) {
-  return multiplyBy(1.5, getPointForMangan(hand))
 }
 
 function getPointForMangan (hand) {
@@ -45,27 +22,19 @@ function getPointForMangan (hand) {
 }
 
 function getPointFromManualCalculation (hand, fu, han) {
-  const basicPoints = fu * Math.pow(2, 2 + han)
-
-  if (hand.seatWind === 'east' && hand.winningType === 'tsumo') {
-    return { nonDealer: roundUpToTheHundreds(basicPoints * 2) }
+  const basicPoints = Math.min(fu * Math.pow(2, han), 1000)
+  
+  if (hand.seatWind === 'east') {
+    return { dealer: roundToTheTens(basicPoints * 2), nonDealer: roundToTheTens(basicPoints * 2) }
   }
 
-  if (hand.seatWind === 'east' && hand.winningType === 'ron') {
-    return { discard: roundUpToTheHundreds(basicPoints * 6) }
-  }
-
-  if (hand.seatWind !== 'east' && hand.winningType === 'tsumo') {
-    return { dealer: roundUpToTheHundreds(basicPoints * 2), nonDealer: roundUpToTheHundreds(basicPoints) }
-  }
-
-  if (hand.seatWind !== 'east' && hand.winningType === 'ron') {
-    return { discard: roundUpToTheHundreds(basicPoints * 4) }
+  if (hand.seatWind !== 'east') {
+    return { dealer: roundToTheTens(basicPoints * 2), nonDealer: roundToTheTens(basicPoints) }
   }
 }
 
-function roundUpToTheHundreds (value) {
-  return Math.ceil(value / 100) * 100
+function roundToTheTens (value) {
+  return Math.round(value / 10) * 10
 }
 
 function multiplyBy (factor, source) {

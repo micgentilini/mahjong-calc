@@ -1,5 +1,23 @@
 <template>
   <div class="container simple-calculator">
+    <div class="btn-group m-b">
+      <button :class="{ active: winningType === 'tsumo' }" @click="winningType = 'tsumo'">
+        Tsumo
+      </button>
+      <button :class="{ active: winningType === 'ron' }" @click="winningType = 'ron'">
+        Ron
+      </button>
+    </div>
+
+    <div class="btn-group m-b">
+      <button :class="{ active: isDealer }" @click="isDealer = true">
+        Dealer
+      </button>
+      <button :class="{ active: !isDealer }" @click="isDealer = false">
+        Non Dealer
+      </button>
+    </div>
+
     <div class="grid">
       <label>Punti di Combinazione (Fu):</label>
       <input v-model="fu" type="number" step="1">
@@ -19,10 +37,13 @@
       </select>
       <label>Massimo (Yakuman):</label>
       <select v-model="yakuman">
-        <option :value="0">0</option>
-        <option :value="1000">1000</option>
-        <option :value="2000">2000</option>
-        <option :value="3000">3000</option>
+        <option
+          v-for="option in yakumanValues"
+          :key="option"
+          :value="option"
+        >
+          {{ option }}
+        </option>
       </select>
     </div>
     <div class="m-t calculate-button">
@@ -32,13 +53,22 @@
     </div>
   </div>
 
-  <score-modal-component :open="scoreModal" :han="parsedHan" :fu="parsedFu" :yakuman="parsedYakuman" @close="scoreModal = false" />
+  <score-modal-component
+    :open="scoreModal"
+    :winning-type="winningType"
+    :dealer="isDealer"
+    :han="parsedHan"
+    :fu="parsedFu"
+    :yakuman="parsedYakuman"
+    :ruleset="ruleset"
+    @close="scoreModal = false"
+  />
 </template>
 
 <script>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faCalculator } from '@fortawesome/free-solid-svg-icons'
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed, onUnmounted, watch } from 'vue'
 import eventBus from './../event-bus'
 import ScoreModalComponent from './SimpleCalculatorScoreModal.vue'
 
@@ -48,13 +78,22 @@ export default {
     ScoreModalComponent
   },
 
-  setup () {
+  props: {
+    ruleset: {
+      type: Object,
+      required: true
+    }
+  },
+
+  setup (props) {
     const scoreModal = ref(false)
+    const winningType = ref('tsumo')
+    const isDealer = ref(true)
     const han = ref('0')
     const fu = ref('0')
     const yakuman = ref('0')
     const parsedHan = computed(() => parseInt(han.value))
-    const parsedFu = computed(() => fu.value === '' ? NaN : Number(fu.value))
+    const parsedFu = computed(() => parseInt(fu.value))
     const parsedYakuman = computed(() => parseInt(yakuman.value))
 
     const canCalculatePoint = computed(() => {
@@ -62,6 +101,8 @@ export default {
     })
 
     const reset = () => {
+      winningType.value = 'tsumo'
+      isDealer.value = true
       han.value = 0
       fu.value = 0
       yakuman.value = 0
@@ -70,7 +111,22 @@ export default {
     eventBus.on('reset', reset)
     onUnmounted(() => { eventBus.off('reset', reset) })
 
+    const yakumanValues = computed(() => {
+      const { allowMultipleYakuman, allowDoubleYakuman } = props.ruleset.options
+
+      if (!allowMultipleYakuman && !allowDoubleYakuman) return [0, 1]
+      if (!allowMultipleYakuman && allowDoubleYakuman) return [0, 1, 2]
+
+      return [0, 1, 2, 3, 4]
+    })
+
+    watch(yakumanValues, values => {
+      if (!values.includes(parsedYakuman.value)) yakuman.value = 0
+    })
+
     return {
+      winningType,
+      isDealer,
       han,
       fu,
       yakuman,
@@ -79,6 +135,7 @@ export default {
       parsedHan,
       parsedFu,
       parsedYakuman,
+      yakumanValues,
       showPoints: () => { scoreModal.value = true },
       calculateIcon: faCalculator
     }
