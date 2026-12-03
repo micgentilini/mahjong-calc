@@ -20,7 +20,7 @@
       <simple-calculator-component v-if="mode === 'simple'" />
     </main>
 
-    <configuration-modal-component :open="rulesetConfigurationModal" :ruleset="ruleset" :mode="mode" @updateRuleset="updateRuleset" @updateMode="switchMode" @close="rulesetConfigurationModal = false" />
+    <configuration-modal-component :open="rulesetConfigurationModal" :ruleset="ruleset" :mode="mode" :locale="locale" @updateRuleset="updateRuleset" @updateMode="switchMode" @updateLocale="switchLocale" @close="rulesetConfigurationModal = false" />
   </div>
 </template>
 
@@ -28,12 +28,14 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faCog } from '@fortawesome/free-solid-svg-icons'
 import { getRuleset, setRuleset } from './ruleset'
+import { availableLocales, defaultLocale, setLocale } from './i18n'
 import ConfigurationModalComponent from './components/ConfigurationModal.vue'
 import AdvancedCalculatorComponent from './components/AdvancedCalculator.vue'
 import SimpleCalculatorComponent from './components/SimpleCalculator.vue'
 import eventBus from './event-bus'
 
 const modeLocalStorageKey = 'riichi-pointer-mode'
+const localeLocalStorageKey = 'riichi-pointer-locale'
 
 export default {
   components: {
@@ -46,6 +48,7 @@ export default {
   data () {
     return {
       ruleset: null, // define the ruleset used by the calculator
+      locale: mapLocale(localStorage[localeLocalStorageKey]),
       settingsIcon: faCog,
       rulesetConfigurationModal: false, // indicate if the ruleset configuration modal is open
       mode: mapMode(localStorage[modeLocalStorageKey])
@@ -54,6 +57,7 @@ export default {
 
   created () {
     this.ruleset = getRuleset()
+    setLocale(this.locale)
   },
 
   methods: {
@@ -71,6 +75,14 @@ export default {
         localStorage[modeLocalStorageKey] = mode
         this.mode = mode
       }
+    },
+
+    switchLocale (locale) {
+      if (availableLocales.some(x => x.value === locale) && this.locale !== locale) {
+        this.locale = locale
+        localStorage[localeLocalStorageKey] = locale
+        setLocale(locale)
+      }
     }
   }
 }
@@ -82,6 +94,10 @@ function mapMode (mode) {
   if (mode == null || !validModes.includes(mode)) return defaultMode
 
   return mode
+}
+
+function mapLocale (locale) {
+  return availableLocales.some(x => x.value === locale) ? locale : defaultLocale
 }
 </script>
 

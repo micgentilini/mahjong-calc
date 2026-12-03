@@ -46,15 +46,15 @@ test('should return the total fu value of the hand', () => {
   expect(result.total).toBe(10)
 })
 
-test('should round up to the tens the total fu value of the hand', () => {
+test('should return the exact total fu value without rounding', () => {
   const rules = [
     { check: () => ({ key: 'test', fuValue: 2, quantity: 1 }) },
-    { check: () => ({ key: 'test 2', fuValue: 2, quantity: 5 }) }
+    { check: () => ({ key: 'test 2', fuValue: 2, quantity: 13 }) }
   ]
 
   const result = new FuCalculator(rules).calculate(hand)
 
-  expect(result.total).toBe(20)
+  expect(result.total).toBe(28)
 })
 
 describe('given a rule want to stop the process', () => {
@@ -71,21 +71,5 @@ describe('given a rule want to stop the process', () => {
   test('should not evaluate the next rules', () => {
     const result = new FuCalculator(rules).calculate(hand)
     expect(result.details).toStrictEqual([{ key: 'test', fuValue: 1, quantity: 1 }])
-  })
-})
-
-describe('given a rule want to disable the rounding', () => {
-  const rules = [
-    {
-      check (hand, context) {
-        context.rounding = false
-        return { key: 'test', fuValue: 25, quantity: 1 }
-      }
-    }
-  ]
-
-  test('should not round up to the tens the total fu value of the hand', () => {
-    const result = new FuCalculator(rules).calculate(hand)
-    expect(result.total).toBe(25)
   })
 })

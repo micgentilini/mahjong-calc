@@ -1,13 +1,6 @@
 <template>
-  <modal-base-component
-    :open="open"
-    title="Score"
-    @close="$emit('close')"
-  >
-    <div
-      v-if="data == null"
-      class="score-layout"
-    >
+  <modal-base-component :open="open" title="Punteggio" @close="$emit('close')">
+    <div v-if="data == null" class="score-layout">
       <div class="bold txt-center m-t m-b">
         Your hand can't score any point because there is no yaku.
       </div>
@@ -26,14 +19,13 @@
           {{ data.yakuman.total }} yakuman
         </div>
         <div v-else>
-          {{ data.han.total }} han / {{ data.fu.total }} fu
+          {{ data.fu.total }} fu / {{ data.han.total }} han
         </div>
       </div>
 
       <div class="score-layout__details m-t-2">
         <div v-if="data.yakuman != null">
-          <h2><span>Yakuman Details</span></h2>
-
+          <h2><span>Dettaglio yakuman</span></h2>
           <table>
             <tbody>
               <tr
@@ -58,8 +50,28 @@
         </div>
 
         <div v-if="data.yakuman == null">
-          <h2><span>Han Details</span></h2>
-
+          <h2><span>Dettaglio Fu</span></h2>
+          <table>
+            <tbody>
+              <tr
+                v-for="(detail, index) in data.fu.details"
+                :key="index"
+              >
+                <td>
+                  <span v-if="detail.quantity > 1">
+                    {{ detail.quantity }}x
+                  </span>
+                  {{ titleCase(t(`fuRules.${detail.key}`)) }}
+                </td>
+                <td class="txt-right">
+                  {{ detail.fuValue * detail.quantity }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div v-if="data.yakuman == null">
+          <h2><span>Dettaglio Han</span></h2>
           <table>
             <tbody>
               <tr
@@ -77,29 +89,6 @@
                 </td>
                 <td class="txt-right">
                   {{ detail.value }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div v-if="data.yakuman == null">
-          <h2><span>Fu Details</span></h2>
-
-          <table>
-            <tbody>
-              <tr
-                v-for="(detail, index) in data.fu.details"
-                :key="index"
-              >
-                <td>
-                  {{ titleCase(t(`fuRules.${detail.key}`)) }}
-                  <span v-if="detail.quantity > 1">
-                    x{{ detail.quantity }}
-                  </span>
-                </td>
-                <td class="txt-right">
-                  {{ detail.fuValue * detail.quantity }}
                 </td>
               </tr>
             </tbody>

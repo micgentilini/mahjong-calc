@@ -5,7 +5,7 @@ import Hand from '@/core/hand'
 const hand = new Hand() // just a placeholder because the yaku checker will be mocked anyway
 
 function makeDefaultFuCalculationContext () {
-  return { stop: false, rounding: true }
+  return { stop: false }
 }
 
 test('trying to instantiate the rule without chiitoitsuYakuPattern option should throw an error', () => {
@@ -32,12 +32,6 @@ describe('given the hand is not considered a chiitoitsu (seven pairs)', () => {
     new ChiitoitsuRule({ chiitoitsuYakuPattern: mockChiitoitsuYakuPattern }).check(hand, context)
     expect(context.stop).toBe(false)
   })
-
-  test('should not disable the rounding', () => {
-    const context = makeDefaultFuCalculationContext()
-    new ChiitoitsuRule({ chiitoitsuYakuPattern: mockChiitoitsuYakuPattern }).check(hand, context)
-    expect(context.rounding).toBe(true)
-  })
 })
 
 describe('given the hand is considered a chiitoitsu (seven pairs)', () => {
@@ -59,11 +53,5 @@ describe('given the hand is considered a chiitoitsu (seven pairs)', () => {
     const context = makeDefaultFuCalculationContext()
     new ChiitoitsuRule({ chiitoitsuYakuPattern: mockChiitoitsuYakuPattern }).check(hand, context)
     expect(context.stop).toBe(true)
-  })
-
-  test('should disable the rounding', () => {
-    const context = makeDefaultFuCalculationContext()
-    new ChiitoitsuRule({ chiitoitsuYakuPattern: mockChiitoitsuYakuPattern }).check(hand, context)
-    expect(context.rounding).toBe(false)
   })
 })

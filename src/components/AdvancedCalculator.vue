@@ -2,70 +2,37 @@
   <div class="container main-layout">
     <div class="main-layout__infos">
       <div class="main-layout__tiles-info">
-        <h2><span>Combinations</span></h2>
-
+        <h2><span>Combinazioni</span></h2>
         <div class="combinations-toolbar">
           <div class="btn-group">
-            <button
-              :class="{ active: addIsConcealed }"
-              @click="addIsConcealed = true"
-            >
-              Concealed
-            </button>
-            <button
-              :class="{ active: !addIsConcealed }"
-              :disabled="!openedCombinationAvailable"
-              @click="addIsConcealed = false"
-            >
-              Open
-            </button>
+            <button :class="{ active: addIsConcealed }" @click="addIsConcealed = true">Coperto</button>
+            <button :class="{ active: !addIsConcealed }" :disabled="!openedCombinationAvailable" @click="addIsConcealed = false">Scoperto</button>
           </div>
-
-          <button
-            :disabled="!addNormalCombinationAvailable"
-            @click="addCombination('sequence')"
-          >
+          <button :disabled="!addNormalCombinationAvailable" @click="addCombination('sequence')">
             <font-awesome-icon :icon="plusIcon" />
-            Sequence
+            Scala<!--Chi-->
           </button>
-          <button
-            :disabled="!addNormalCombinationAvailable"
-            @click="addCombination('triplet')"
-          >
+          <button :disabled="!addNormalCombinationAvailable" @click="addCombination('triplet')">
             <font-awesome-icon :icon="plusIcon" />
-            Triplet
+            Tris <!--Pon-->
           </button>
-          <button
-            :disabled="!addNormalCombinationAvailable"
-            @click="addCombination('quad')"
-          >
+          <button :disabled="!addNormalCombinationAvailable" @click="addCombination('quad')">
             <font-awesome-icon :icon="plusIcon" />
-            Quad
+            Poker <!--Kan-->
           </button>
-          <button
-            :disabled="!addPairAvailable"
-            @click="addCombination('pair')"
-          >
+          <button :disabled="!addPairAvailable" @click="addCombination('pair')">
             <font-awesome-icon :icon="plusIcon" />
-            Pair
+            Coppia
           </button>
-          <button
-            :disabled="!addOrphanAvailable"
-            @click="addCombination('orphan')"
-          >
+          <button :disabled="!addOrphanAvailable" @click="addCombination('orphan')">
             <font-awesome-icon :icon="plusIcon" />
-            Orphan
+            Orfani
           </button>
         </div>
 
         <div class="combinations-wrapper m-t">
-          <h3 v-if="concealedCombinations.length > 0">
-            Concealed
-          </h3>
-          <div
-            v-if="concealedCombinations.length > 0"
-            class="combination-group"
-          >
+          <h3 v-if="concealedCombinations.length > 0"> In Stecca (Coperto)</h3>
+          <div v-if="concealedCombinations.length > 0" class="combination-group">
             <mahjong-combination-component
               v-for="(combination, index) in concealedCombinations"
               :key="'combination.concealed.' + index"
@@ -78,18 +45,9 @@
               @touch="touchCombination(combination)"
             />
           </div>
+          <h3 v-if="openCombinations.length > 0" :class="{ 'm-t-2': concealedCombinations.length > 0 }">Sul Tavolo</h3>
 
-          <h3
-            v-if="openCombinations.length > 0"
-            :class="{ 'm-t-2': concealedCombinations.length > 0 }"
-          >
-            Open
-          </h3>
-
-          <div
-            v-if="openCombinations.length > 0"
-            class="combination-group"
-          >
+          <div v-if="openCombinations.length > 0"class="combination-group">
             <mahjong-combination-component
               v-for="(combination, index) in openCombinations"
               :key="'combination.opened.' + index"
@@ -108,19 +66,8 @@
         </h2>
 
         <div class="btn-group">
-          <button
-            :class="{ active: winningType === 'tsumo' }"
-            :disabled="!tsumoAvailable"
-            @click="winningType = 'tsumo'"
-          >
-            Tsumo
-          </button>
-          <button
-            :class="{ active: winningType === 'ron' }"
-            @click="winningType = 'ron'"
-          >
-            Ron
-          </button>
+          <button :class="{ active: winningType === 'tsumo' }" :disabled="!tsumoAvailable" @click="winningType = 'tsumo'"> Ultima Pescata (Tsumo)</button>
+          <button :class="{ active: winningType === 'ron' }" @click="winningType = 'ron'"> Ultima da Scarto (Ron)</button>
         </div>
 
         <div class="btn-groups m-t">
@@ -151,78 +98,28 @@
             </button>
           </div>
 
-          <div
-            v-if="ruleset.options.allowOpenRiichi"
-            class="btn-group"
-          >
-            <button
-              :class="{ active: riichiIsOpen }"
-              :disabled="!riichiAvailable"
-              @click="riichiIsOpen = !riichiIsOpen"
-            >
+          <div v-if="ruleset.options.allowOpenRiichi" class="btn-group">
+            <button :class="{ active: riichiIsOpen }" :disabled="!riichiAvailable" @click="riichiIsOpen = !riichiIsOpen">
               Open Riichi
             </button>
           </div>
         </div>
-
-        <h2><span>Winds</span></h2>
-
+        <h2><span>Venti</span></h2>
         <div class="responsive">
           <div class="btn-groups with-labels">
-            <label>Prevalent:</label>
+            <label>Round:</label>
             <div class="btn-group">
-              <button
-                :class="{ active: prevalentWind === 'east' }"
-                @click="prevalentWind = 'east'"
-              >
-                East
-              </button>
-              <button
-                :class="{ active: prevalentWind === 'south' }"
-                @click="prevalentWind = 'south'"
-              >
-                South
-              </button>
-              <button
-                :class="{ active: prevalentWind === 'west' }"
-                @click="prevalentWind = 'west'"
-              >
-                West
-              </button>
-              <button
-                :class="{ active: prevalentWind === 'north' }"
-                @click="prevalentWind = 'north'"
-              >
-                North
-              </button>
+              <button :class="{ active: prevalentWind === 'east' }" @click="prevalentWind = 'east'">Est</button>
+              <button :class="{ active: prevalentWind === 'south' }" @click="prevalentWind = 'south'">Sud</button>
+              <button :class="{ active: prevalentWind === 'west' }" @click="prevalentWind = 'west'">West</button>
+              <button :class="{ active: prevalentWind === 'north' }" @click="prevalentWind = 'north'">Nord</button>
             </div>
-
-            <label>Seat:</label>
+            <label>Posto:</label>
             <div class="btn-group">
-              <button
-                :class="{ active: seatWind === 'east' }"
-                @click="seatWind = 'east'"
-              >
-                East
-              </button>
-              <button
-                :class="{ active: seatWind === 'south' }"
-                @click="seatWind = 'south'"
-              >
-                South
-              </button>
-              <button
-                :class="{ active: seatWind === 'west' }"
-                @click="seatWind = 'west'"
-              >
-                West
-              </button>
-              <button
-                :class="{ active: seatWind === 'north' }"
-                @click="seatWind = 'north'"
-              >
-                North
-              </button>
+              <button :class="{ active: seatWind === 'east' }" @click="seatWind = 'east'">Est</button>
+              <button :class="{ active: seatWind === 'south' }" @click="seatWind = 'south'">Sud</button>
+              <button :class="{ active: seatWind === 'west' }"@click="seatWind = 'west'">West</button>
+              <button :class="{ active: seatWind === 'north' }" @click="seatWind = 'north'">Nord</button>
             </div>
           </div>
         </div>
@@ -272,7 +169,7 @@
         @click="showPoints"
       >
         <font-awesome-icon :icon="calculateIcon" />
-        Calculate Score
+        Calcola Punteggio
       </button>
     </div>
   </div>

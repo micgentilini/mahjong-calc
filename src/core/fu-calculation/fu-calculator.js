@@ -2,8 +2,7 @@
  * Base class for fu calculator implementations.<br/>
  * This class is intended to be used internally or to create custom fu calculator.<br><br>
  *
- * Contains the logic to process a list of rules to aggregate a fu total
- * rounded up to the tens (except in a few case like Chiitoitsu).<br><br>
+ * Contains the logic to process a list of rules and aggregate the exact fu total.<br><br>
  *
  * Real implementation, like WrcFuCalculator, would be better if you just want to get the fu value of a hand.
  *
@@ -26,7 +25,7 @@ class FuCalculator {
    * @returns {FuCalculation.FuCalculationResult}
    */
   calculate (hand) {
-    const context = { stop: false, rounding: true }
+    const context = { stop: false }
     const details = []
 
     for (const rule of this.rules) {
@@ -35,9 +34,7 @@ class FuCalculator {
       if (context.stop) break
     }
 
-    let total = details.reduce((agg, x) => agg + (x.quantity * x.fuValue), 0)
-
-    if (context.rounding) total = Math.ceil(total / 10) * 10
+    const total = details.reduce((agg, x) => agg + (x.quantity * x.fuValue), 0)
 
     return { details, total }
   }

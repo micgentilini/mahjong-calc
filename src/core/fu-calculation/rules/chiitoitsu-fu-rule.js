@@ -1,10 +1,7 @@
 /**
- * Fu calculation rule that will attribute a fixed amount of fu (usually 25) for hands with chiitoitsu (seven pairs).<br><br>
+ * Fu calculation rule that will attribute a fixed amount of fu (25) for hands with chiitoitsu (seven pairs).<br><br>
+ * The rule stops further fu calculation because it assigns a fixed amount to the hand.<br><br>
  *
- * As an exception, the fu value of the hand is not rounded up to the tens because it is worth of fixed amount.<br><br>
- *
- * Some rules say seven pairs has 50 fu and one han, especially in the Kansai region.<br>
- * https://en.wikipedia.org/wiki/Japanese_Mahjong_scoring_rules#Steps_of_calculation
  *
  * @implements FuCalculation.FuRule
  * @memberof FuCalculation
@@ -26,9 +23,7 @@ class ChiitoitsuFuRule {
   check (hand, context) {
     if (this.chiitoitsuYakuPattern.check(hand)) {
       // tell the calculator to stop processing the other rules
-      // and to not round up the total because this hand is always worth a fixed amount of fu.
       context.stop = true
-      context.rounding = false
       return { key: 'chiitoitsu', fuValue: this.fuValue, quantity: 1 }
     }
   }

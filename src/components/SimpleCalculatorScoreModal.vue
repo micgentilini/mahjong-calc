@@ -1,5 +1,5 @@
 <template>
-  <modal-base-component :open="open" title="Score" @close="$emit('close')">
+  <modal-base-component :open="open" title="Punteggio" @close="$emit('close')">
     <div v-if="data != null" class="score-layout">
       <div class="m-t txt-center">
         <div class="txt-2 bold m-b">

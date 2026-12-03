@@ -114,7 +114,7 @@ test('test case 1', () => {
       { key: 'wait', fuValue: 2, quantity: 1 },
       { key: 'tsumo', fuValue: 2, quantity: 1 }
     ],
-    total: 60
+    total: 56
   })
 })
 
@@ -144,6 +144,6 @@ test('test case 2', () => {
       { key: 'pair', fuValue: 2, quantity: 1 },
       { key: 'closed ron', fuValue: 10, quantity: 1 }
     ],
-    total: 50
+    total: 44
   })
 })

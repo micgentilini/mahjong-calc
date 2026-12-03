@@ -4,24 +4,32 @@
       <h1 class="m-b">
         Metodo di Calcolo
       </h1>
-
       <div class="btn-group">
         <button
           :class="{ active: mode === 'simple' }"
           @click="changeMode('simple')"
         >
-          Simple
+          Semplificato
         </button>
         <button
           :class="{ active: mode === 'advanced' }"
           @click="changeMode('advanced')"
         >
-          Advanced
+          Completo
         </button>
       </div>
-
+      <h1 class="m-t m-b">Lingua</h1>
+      <select :value="locale" @change="changeLocale($event.target.value)">
+        <option
+          v-for="availableLocale in availableLocales"
+          :key="availableLocale.value"
+          :value="availableLocale.value"
+        >
+          {{ availableLocale.label }}
+        </option>
+      </select>
       <h1 class="m-t m-b">
-        Ruleset
+        Regole
       </h1>
 
       <div class="btn-group">
@@ -47,7 +55,7 @@
         </button>
       </div>
 
-      <h2><span>Options</span></h2>
+      <h2><span>Opzioni</span></h2>
 
       <div class="btn-groups with-labels m-t">
         <label>Allow Open Tanyao:</label>
@@ -220,6 +228,7 @@ import { key as wrcRulesetKey } from '@/rulesets/wrc-ruleset'
 import { key as emaRulesetKey } from '@/rulesets/ema-ruleset'
 import { key as customRulesetKey } from '@/rulesets/custom-ruleset'
 import { computed } from 'vue'
+import { availableLocales } from '@/i18n'
 
 export default {
   components: {
@@ -235,19 +244,24 @@ export default {
       type: Object,
       required: true
     },
+    locale: {
+      type: String,
+      required: true
+    },
     mode: {
       type: String,
       required: true
     }
   },
 
-  emits: ['close', 'updateRuleset', 'updateMode'],
+  emits: ['close', 'updateRuleset', 'updateMode', 'updateLocale'],
 
   setup (props, { emit }) {
     return {
       wrcRulesetKey,
       emaRulesetKey,
       customRulesetKey,
+      availableLocales,
 
       readOnly: computed(() => props.ruleset.key !== customRulesetKey),
 
@@ -264,6 +278,12 @@ export default {
       changeMode: mode => {
         if (mode !== props.mode) {
           emit('updateMode', mode)
+        }
+      },
+
+      changeLocale: locale => {
+        if (locale !== props.locale) {
+          emit('updateLocale', locale)
         }
       }
     }
