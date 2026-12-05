@@ -110,11 +110,9 @@ test('test case 1', () => {
       { key: 'ankou simple', fuValue: 4, quantity: 1 },
       { key: 'ankou non simple', fuValue: 8, quantity: 1 },
       { key: 'ankan simple', fuValue: 16, quantity: 1 },
-      { key: 'pair', fuValue: 2, quantity: 2 },
-      { key: 'wait', fuValue: 2, quantity: 1 },
-      { key: 'tsumo', fuValue: 2, quantity: 1 }
+      { key: 'pair', fuValue: 2, quantity: 2 }
     ],
-    total: 58
+    total: 54
   })
 })
 

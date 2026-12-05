@@ -5,15 +5,12 @@
   "chiitoitsu": "seven pairs",
   "chinitsu": "full flush",
   "chinroutou": "all terminals",
-  "chun": "red dragon",
   "chuuren poutou": "nine gates",
   "daisangen": "big three dragons",
   "daisuushii": "four big winds",
   "double riichi": "double riichi",
   "dora": "dora",
   "haitei raoyue": "under the sea",
-  "haku": "white dragon",
-  "hatsu": "green dragon",
   "honitsu": "half flush",
   "honroutou": "all terminals and honours",
   "houtei raoyui": "under the river",
@@ -23,8 +20,6 @@
   "junchan": "fully outside hand",
   "kokushi musou": "thirteen orphans",
   "menzen tsumo": "fully concealed hand",
-  "nan": "south",
-  "pei": "north",
   "pinfu": "pinfu",
   "renhou": "blessing of man",
   "riichi": "riichi",
@@ -42,9 +37,7 @@
   "tanyao": "all simples",
   "tenhou": "blessing of heaven",
   "toitoi": "all triplets",
-  "ton": "east",
   "tsuuiisou": "all honours",
-  "xia": "west",
 
   "fuRules": {
     "win": "Winning",
@@ -62,5 +55,16 @@
     "ankou non simple": "concealed triplet (terminal / honor)",
     "ankan simple": "concealed quad (simple)",
     "ankan non simple": "concealed quad (terminal / honor)"
+  },
+  "dragons": {
+    "chun": "red dragon",
+    "hatsu": "green dragon",
+    "haku": "white dragon"
+  },
+  "winds": {
+    "ton": "east",
+    "nan": "south",
+    "xia": "west",
+    "pei": "north"
   }
 }

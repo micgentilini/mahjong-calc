@@ -158,8 +158,8 @@ export default {
           yakuman: {
             total: hanCalculation.yakuman,
             details: hanCalculation.details.map(x => ({
-              localizedName: t(x.key),
-              japaneseRomanizedName: t(x.key, 'jp-romanized'),
+              localizedName: t(mapYakuTranslationKey(x.key)),
+              japaneseRomanizedName: t(mapYakuTranslationKey(x.key), 'jp-romanized'),
               value: x.yakumanValue
             }))
           }
@@ -170,8 +170,8 @@ export default {
           han: {
             total: hanCalculation.han,
             details: hanCalculation.details.map(x => ({
-              localizedName: t(x.key),
-              japaneseRomanizedName: t(x.key, 'jp-romanized'),
+              localizedName: t(mapYakuTranslationKey(x.key)),
+              japaneseRomanizedName: t(mapYakuTranslationKey(x.key), 'jp-romanized'),
               value: x.hanValue
             }))
           },
@@ -186,6 +186,12 @@ export default {
       titleCase
     }
   }
+}
+
+function mapYakuTranslationKey (key) {
+  if (['ton', 'nan', 'xia', 'pei'].includes(key)) return `winds.${key}`
+  if (['chun', 'hatsu', 'haku'].includes(key)) return `dragons.${key}`
+  return key
 }
 </script>
 

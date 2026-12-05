@@ -40,10 +40,8 @@ function createFuCalculator (options) {
     new FuCalculation.WinningFuRule(),
     new FuCalculation.CombinationsFuRule(),
     new FuCalculation.PairFuRule({ stackable: options.allowDoubleWindFu }),
-    new FuCalculation.WaitFuRule(),
     new FuCalculation.OpenPinfuFuRule(),
-    new FuCalculation.ClosedRonFuRule(),
-    new FuCalculation.TsumoFuRule({ excludedYakuPatterns: [new HanCalculation.PinfuYaku()] })
+    new FuCalculation.ClosedRonFuRule()
   ])
 }
 

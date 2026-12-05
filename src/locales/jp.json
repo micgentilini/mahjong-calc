@@ -5,15 +5,12 @@
   "chiitoitsu": "chiitoitsu",
   "chinitsu": "chinitsu",
   "chinroutou": "chinroutou",
-  "chun": "chun",
   "chuuren poutou": "chuuren poutou",
   "daisangen": "daisangen",
   "daisuushii": "daisuushii",
   "double riichi": "double riichi",
   "dora": "dora",
   "haitei raoyue": "haitei raoyue",
-  "haku": "haku",
-  "hatsu": "hatsu",
   "honitsu": "honitsu",
   "honroutou": "honroutou",
   "houtei raoyui": "houtei raoyui",
@@ -23,8 +20,6 @@
   "junchan": "junchan",
   "kokushi musou": "kokushi musou",
   "menzen tsumo": "menzen tsumo",
-  "nan": "nan",
-  "pei": "pei",
   "pinfu": "pinfu",
   "renhou": "renhou",
   "riichi": "riichi",
@@ -42,7 +37,16 @@
   "tanyao": "tanyao",
   "tenhou": "tenhou",
   "toitoi": "toitoi",
-  "ton": "ton",
   "tsuuiisou": "tsuuiisou",
-  "xia": "xia"
+  "dragons": {
+    "chun": "chun",
+    "hatsu": "hatsu",
+    "haku": "haku"
+  },
+  "winds": {
+    "ton": "ton",
+    "nan": "nan",
+    "xia": "xia",
+    "pei": "pei"
+  }
 }
