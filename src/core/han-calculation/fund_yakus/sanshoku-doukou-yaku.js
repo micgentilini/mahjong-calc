@@ -1,13 +1,11 @@
-import { Triplet, Quad } from './../../combination-classes'
-import { NumberedTile } from './../../tile-classes'
+import { Triplet, Quad } from '../../combination-classes'
+import { NumberedTile } from '../../tile-classes'
 
 /**
- * San Shoku Doukou (triple triplet) yaku pattern<br><br>
+ * San Shoku Doukou (Tre Tris Uguali)<br><br>
  *
- * One triplet or quad in each of the three suits, all having the same number.<br><br>
+ * Tre tris o poker uguali danno diritto ad 1 han.<br><br>
  *
- * Must be concealed: no<br>
- * Han: 2
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
@@ -26,7 +24,7 @@ class SanshokuDokouYaku {
 
           storedPons[tile.number]++
 
-          if (storedPons[tile.number] === 3) return { key: 'sanshoku doukou', hanValue: 2, yakumanValue: 0 }
+          if (storedPons[tile.number] === 3) return { key: 'sanshoku doukou', hanValue: 1, yakumanValue: 0 }
         }
       }
     }
