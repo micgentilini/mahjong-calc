@@ -36,7 +36,7 @@ import TanyaoYaku from './../han-calculation/yakus/tanyao-yaku'
 import TenhouYaku from './../han-calculation/yakus/tenhou-yaku'
 import ToitoiYaku from './../han-calculation/yakus/toitoi-yaku'
 import TsuuiisouYaku from './../han-calculation/yakus/tsuuiisou-yaku'
-import YakuhaiYaku from './../han-calculation/yakus/yakuhai-yaku'
+import YakuhaiYaku from './../han-calculation/fund_yakus/yakuhai-yaku'
 
 import HanCalculator from './../han-calculation/han-calculator'
 

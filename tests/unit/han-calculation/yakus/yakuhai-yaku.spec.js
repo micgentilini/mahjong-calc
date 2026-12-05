@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import YakuhaiYaku from '@/core/han-calculation/yakus/yakuhai-yaku'
+import YakuhaiYaku from '@/core/han-calculation/fund_yakus/yakuhai-yaku'
 import Hand from '@/core/hand'
 import { Triplet, Pair, Quad, Sequence } from '@/core/combination-classes'
 import { DotTile, BambooTile, DragonTile, WindTile } from '@/core/tile-classes'

@@ -41,6 +41,6 @@ export { default as TanyaoYaku } from './yakus/tanyao-yaku'
 export { default as TenhouYaku } from './yakus/tenhou-yaku'
 export { default as ToitoiYaku } from './yakus/toitoi-yaku'
 export { default as TsuuiisouYaku } from './yakus/tsuuiisou-yaku'
-export { default as YakuhaiYaku } from './yakus/yakuhai-yaku'
+export { default as YakuhaiYaku } from './fund_yakus/yakuhai-yaku'
 
 export { default as HanCalculator } from './han-calculator'

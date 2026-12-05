@@ -159,7 +159,7 @@ export default {
             total: hanCalculation.yakuman,
             details: hanCalculation.details.map(x => ({
               localizedName: t(mapYakuTranslationKey(x.key)),
-              japaneseRomanizedName: t(mapYakuTranslationKey(x.key), 'jp-romanized'),
+              japaneseRomanizedName: t(mapYakuTranslationKey(x.key), 'jp'),
               value: x.yakumanValue
             }))
           }
@@ -171,7 +171,7 @@ export default {
             total: hanCalculation.han,
             details: hanCalculation.details.map(x => ({
               localizedName: t(mapYakuTranslationKey(x.key)),
-              japaneseRomanizedName: t(mapYakuTranslationKey(x.key), 'jp-romanized'),
+              japaneseRomanizedName: t(mapYakuTranslationKey(x.key), 'jp'),
               value: x.hanValue
             }))
           },

@@ -1,12 +1,13 @@
 import { Triplet, Quad } from './../../combination-classes'
 
 /**
- * Yakuhai yaku pattern<br><br>
+ * Tris di Draghi, del Proprio Vento o del Vento di Giro<br><br>
  *
- * A triplet or quad of dragon, round wind or seat wind<br><br>
+ * Il tris o il poker del proprio vento dà diritto ad 1 Han.<br>
+ * Il tris o poker del vento di giro (o di round) dà diritto ad 1 Han.<br>
+ * Nel caso in cui il vento di giro corrisponda al proprio vento si ottengono in totale 2 han.<br>
+ * Ogni tris o poker di un Drago dà diritto ad 1 han.<br>
  *
- * Must be concealed: no<br>
- * Han: 1
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
