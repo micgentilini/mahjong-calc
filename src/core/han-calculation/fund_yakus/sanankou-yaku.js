@@ -1,12 +1,11 @@
-import { Triplet, Quad } from './../../combination-classes'
+import { Triplet, Quad } from '../../combination-classes'
 
 /**
- * San Ankou (3 concealed pons) yaku pattern<br><br>
+ * San Ankou (Tre tris nascosti)<br><br>
  *
- * A hand with three concealed pons or kans.<br><br>
+ * Tre tris interamente pescati danno diritto ad 1 han.
+ * Il poker eventualmente pescato ed esposto fa perdere il diritto a questo yaku).<br><br>
  *
- * Must be concealed: no<br>
- * Han: 2
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
@@ -25,7 +24,7 @@ class SanankouYaku {
       return agg
     }, 0)
 
-    if (nbAnkouOrAnkan >= 3) return { key: 'sanankou', hanValue: 2, yakumanValue: 0 }
+    if (nbAnkouOrAnkan === 3) return { key: 'sanankou', hanValue: 1, yakumanValue: 0 }
   }
 }
 

@@ -1,7 +1,7 @@
 import { Triplet, Quad } from './../../combination-classes'
 
 /**
- * Tris di Draghi, del Proprio Vento o del Vento di Giro<br><br>
+ *Yakuhai (Tris di Draghi, del Proprio Vento o del Vento di Giro)<br><br>
  *
  * Il tris o il poker del proprio vento dà diritto ad 1 Han.<br>
  * Il tris o poker del vento di giro (o di round) dà diritto ad 1 Han.<br>
