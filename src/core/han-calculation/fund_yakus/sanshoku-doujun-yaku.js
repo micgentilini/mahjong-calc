@@ -1,19 +1,17 @@
-import { Sequence } from './../../combination-classes'
+import { Sequence } from '../../combination-classes'
 
 /**
- * San Shoku Doujun (mixed triple sequence) yaku pattern<br><br>
+ * San Shoku Doujun (Tre Scale uguali)<br><br>
  *
- * Three chiis of the same value, with one in each suit<br><br>
+ * Tre scale uguali di qualsiasi seme danno diritto ad 1 han.<br><br>
  *
- * Must be concealed: no<br>
- * Han: 2 (concealed) / 1 (open)
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
  */
 class SanshokuDoujunYaku {
   /** @override */
-  check ({ combinations, isOpen }) {
+  check ({ combinations }) {
     const chiiCount = {}
 
     for (const combination of combinations) {
@@ -29,7 +27,7 @@ class SanshokuDoujunYaku {
         count[tile.suit]++
 
         if (count.dot && count.bamboo && count.character) {
-          return { key: 'sanshoku doujun', hanValue: isOpen ? 1 : 2, yakumanValue: 0 }
+          return { key: 'sanshoku doujun', hanValue: 1, yakumanValue: 0 }
         }
       }
     }
