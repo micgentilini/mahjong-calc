@@ -1,0 +1,15 @@
+{
+  "win": 20,
+  "pair": 2,
+  "bonus": 4,
+  "minkou simple": 2,
+  "minkou non simple": 4,
+  "minkan simple": 8,
+  "minkan non simple": 16,
+  "ankou simple": 4,
+  "ankou non simple": 8,
+  "ankan simple": 16,
+  "ankan non simple": 32,
+  "closed ron": 10,
+  "chiitoitsu": 25
+}

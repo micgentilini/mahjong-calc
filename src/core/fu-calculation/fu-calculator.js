@@ -1,3 +1,5 @@
+import fuValues from './fu-values.json'
+
 /**
  * Base class for fu calculator implementations.<br/>
  * This class is intended to be used internally or to create custom fu calculator.<br><br>
@@ -30,7 +32,7 @@ class FuCalculator {
 
     for (const rule of this.rules) {
       const result = rule.check(hand, context)
-      if (result) details.push(...normalizeDetails(result))
+      if (result) details.push(...normalizeDetails(result).map(resolveFuValue))
       if (context.stop) break
     }
 
@@ -42,6 +44,15 @@ class FuCalculator {
 
 function normalizeDetails (result) {
   return result instanceof Array ? result : [result]
+}
+
+function resolveFuValue (detail) {
+  const fuValue = fuValues[detail.key] ?? detail.fuValue
+  if (typeof fuValue !== 'number') {
+    throw new Error(`Fu Calculator Error: "${detail.key}" has no configured fu value`)
+  }
+
+  return { ...detail, fuValue }
 }
 
 export default FuCalculator

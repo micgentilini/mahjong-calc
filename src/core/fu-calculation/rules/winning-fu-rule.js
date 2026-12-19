@@ -7,7 +7,7 @@
 class WinningFuRule {
   /** @override */
   check () {
-    return { key: 'win', fuValue: 20, quantity: 1 }
+    return { key: 'win', quantity: 1 }
   }
 }
 

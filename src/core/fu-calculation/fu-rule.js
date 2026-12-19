@@ -12,5 +12,5 @@
  * @name FuCalculation.FuRule#check
  * @param {Hand} hand - Hand to apply the rule onto
  * @param {FuCalculation.FuCalculationContext} context - Context of the fu calculation process
- * @returns {(undefined|FuCalculation.FuInfo|FuCalculation.FuInfo[])}
+ * @returns {(undefined|FuCalculation.FuRuleInfo|FuCalculation.FuRuleInfo[])}
  */

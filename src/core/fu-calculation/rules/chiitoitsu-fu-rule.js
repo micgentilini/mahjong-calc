@@ -10,13 +10,11 @@ class ChiitoitsuFuRule {
   /**
    * @param {Object} options - Configuration options for the rule
    * @param {YakuPattern} options.chiitoitsuYakuPattern - Yaku pattern to validate the hand shape
-   * @param {number} [options.fuValue=25] - Amount of fu to add if the rule is valid
    */
   constructor (options) {
     if (options?.chiitoitsuYakuPattern == null) throw new Error('chiitoitsuYakuPattern is required')
 
     this.chiitoitsuYakuPattern = options.chiitoitsuYakuPattern
-    this.fuValue = options?.fuValue ?? 25
   }
 
   /** @override */
@@ -24,7 +22,7 @@ class ChiitoitsuFuRule {
     if (this.chiitoitsuYakuPattern.check(hand)) {
       // tell the calculator to stop processing the other rules
       context.stop = true
-      return { key: 'chiitoitsu', fuValue: this.fuValue, quantity: 1 }
+      return { key: 'chiitoitsu', quantity: 1 }
     }
   }
 }

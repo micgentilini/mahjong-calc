@@ -35,12 +35,12 @@ export function create (options) {
 
 function createFuCalculator (options) {
   return new FuCalculation.FuCalculator([
+    new FuCalculation.BonusFuRule(),
     // put the chiitoitsu rule at the top because it's a fixed amount of fu
-    new FuCalculation.ChiitoitsuFuRule({ chiitoitsuYakuPattern: new HanCalculation.ChiitoitsuYaku(), fuValue: 25 }),
+    new FuCalculation.ChiitoitsuFuRule({ chiitoitsuYakuPattern: new HanCalculation.ChiitoitsuYaku() }),
     new FuCalculation.WinningFuRule(),
     new FuCalculation.CombinationsFuRule(),
     new FuCalculation.PairFuRule({ stackable: options.allowDoubleWindFu }),
-    new FuCalculation.OpenPinfuFuRule(),
     new FuCalculation.ClosedRonFuRule()
   ])
 }

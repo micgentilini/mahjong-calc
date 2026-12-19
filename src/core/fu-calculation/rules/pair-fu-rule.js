@@ -40,7 +40,7 @@ class PairFuRule {
         quantity++
       }
 
-      return { key: 'pair', fuValue: 2, quantity }
+      return { key: 'pair', quantity }
     }
   }
 }

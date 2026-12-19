@@ -22,14 +22,14 @@ class CombinationsFuRule {
 
     const counts = countCombinationType(hand)
 
-    if (counts.minkouSimple > 0) result.push({ key: 'minkou simple', fuValue: 2, quantity: counts.minkouSimple })
-    if (counts.minkouNonSimple > 0) result.push({ key: 'minkou non simple', fuValue: 4, quantity: counts.minkouNonSimple })
-    if (counts.minkanSimple > 0) result.push({ key: 'minkan simple', fuValue: 8, quantity: counts.minkanSimple })
-    if (counts.minkanNonSimple > 0) result.push({ key: 'minkan non simple', fuValue: 16, quantity: counts.minkanNonSimple })
-    if (counts.ankouSimple > 0) result.push({ key: 'ankou simple', fuValue: 4, quantity: counts.ankouSimple })
-    if (counts.ankouNonSimple > 0) result.push({ key: 'ankou non simple', fuValue: 8, quantity: counts.ankouNonSimple })
-    if (counts.ankanSimple > 0) result.push({ key: 'ankan simple', fuValue: 16, quantity: counts.ankanSimple })
-    if (counts.ankanNonSimple > 0) result.push({ key: 'ankan non simple', fuValue: 32, quantity: counts.ankanNonSimple })
+    if (counts.minkouSimple > 0) result.push({ key: 'minkou simple', quantity: counts.minkouSimple })
+    if (counts.minkouNonSimple > 0) result.push({ key: 'minkou non simple', quantity: counts.minkouNonSimple })
+    if (counts.minkanSimple > 0) result.push({ key: 'minkan simple', quantity: counts.minkanSimple })
+    if (counts.minkanNonSimple > 0) result.push({ key: 'minkan non simple', quantity: counts.minkanNonSimple })
+    if (counts.ankouSimple > 0) result.push({ key: 'ankou simple', quantity: counts.ankouSimple })
+    if (counts.ankouNonSimple > 0) result.push({ key: 'ankou non simple', quantity: counts.ankouNonSimple })
+    if (counts.ankanSimple > 0) result.push({ key: 'ankan simple', quantity: counts.ankanSimple })
+    if (counts.ankanNonSimple > 0) result.push({ key: 'ankan non simple', quantity: counts.ankanNonSimple })
 
     if (result.length > 0) return result
   }
