@@ -38,26 +38,24 @@ export default {
 }
 
 function getTileIconSpriteCssClass (tile) {
-  if (tile.suit === 'character') return `man-${tile.value}`
-  else if (tile.suit === 'bamboo') return `sou-${tile.value}`
-  else if (tile.suit === 'dot') return `pin-${tile.value}`
-  else if (tile.value === 'east') return 'ton'
-  else if (tile.value === 'south') return 'nan'
-  else if (tile.value === 'west') return 'shaa'
-  else if (tile.value === 'north') return 'pei'
-  else if (tile.value === 'red') return 'chun'
-  else if (tile.value === 'green') return 'hatsu'
-  else if (tile.value === 'white') return 'haku'
+  if (tile.suit === 'character') return `tile-${tile.value}m`
+  if (tile.suit === 'dot') return `tile-${tile.value}p`
+  if (tile.suit === 'bamboo') return `tile-${tile.value}s`
+
+  const tileImageBySuit = {
+    wind: { east: 'tile-z1', south: 'tile-z2', west: 'tile-z3', north: 'tile-z4' },
+    dragon: { red: 'tile-z5', green: 'tile-z6', white: 'tile-z7' },
+    season: { spring: 'tile-f1', summer: 'tile-f2', autumn: 'tile-f3', winter: 'tile-f4' },
+    flower: { plum: 'tile-f5', orchid: 'tile-f6', chrysanthemum: 'tile-f7', bamboo: 'tile-f8' }
+  }
+
+  return tileImageBySuit[tile.suit]?.[tile.value]
 }
 </script>
 
 <style>
   .tile {
     display: inline-block;
-    background: #fff;
-    border-radius: 5px;
-    padding: 5px;
-    border: 1px solid var(--dark-green);
   }
 
   .tile--disabled {

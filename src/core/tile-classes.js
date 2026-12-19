@@ -17,6 +17,10 @@ export const TileFactory = {
         return new DotTile(value)
       case 'character':
         return new CharacterTile(value)
+      case 'flower':
+        return new FlowerTile(value)
+      case 'season':
+        return new SeasonTile(value)
       default:
         throw new Error(`Tile Factory Error : "${suit}" is not a supported suit`)
     }
@@ -32,7 +36,17 @@ export class Tile {
     this.suit = suit
     this.value = value
   }
+
+  isTerminal () {
+    return false
+  }
 }
+
+/**
+ * Bonus tile base class
+ * Flowers and Seasons tile inherit from this class
+ */
+export class BonusTile extends Tile {}
 
 /**
  * Honor tile base class
@@ -52,6 +66,28 @@ export class NumberedTile extends Tile {
 
   isTerminal () {
     return this.number === 1 || this.number === 9
+  }
+}
+
+/**
+ * Flower tile class
+ * Plum, orchid, chrysanthemum and bamboo tile
+ */
+export class FlowerTile extends BonusTile {
+  constructor (flower) {
+    super('flower', flower)
+    this.flower = flower
+  }
+}
+
+/**
+ * Season tile class
+ * Spring, summer, autumn and winter tile
+ */
+export class SeasonTile extends BonusTile {
+  constructor (season) {
+    super('season', season)
+    this.season = season
   }
 }
 

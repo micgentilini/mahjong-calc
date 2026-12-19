@@ -96,12 +96,27 @@
         </div>
       </div>
     </div>
+
+    <div class="score-layout__bonuses m-t">
+      <h2><span>Fiori e stagioni</span></h2>
+      <div v-if="hand.bonuses.length" class="score-layout__bonus-tiles">
+        <mahjong-tile-component
+          v-for="(bonus, index) in hand.bonuses"
+          :key="`${bonus.suit}-${bonus.value}-${index}`"
+          :tile="bonus"
+        />
+      </div>
+      <div v-else class="localized-name">
+        Nessun bonus selezionato
+      </div>
+    </div>
   </modal-base-component>
 </template>
 
 <script>
 import Hand from '@/core/hand'
 import ModalBaseComponent from '@/components/ModalBase.vue'
+import MahjongTileComponent from '@/components/MahjongTile.vue'
 import titleCase from '@/filters/title-case'
 import formatNumber from '@/filters/format-number'
 import { computed } from 'vue'
@@ -109,7 +124,8 @@ import { t } from '@/i18n'
 
 export default {
   components: {
-    ModalBaseComponent
+    ModalBaseComponent,
+    MahjongTileComponent
   },
 
   props: {
@@ -206,6 +222,12 @@ function mapYakuTranslationKey (key) {
   font-size: smaller;
   margin-top: 0.5em;
   font-style: italic;
+}
+
+.score-layout__bonus-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-size);
 }
 
 @media (min-width: 960px) {

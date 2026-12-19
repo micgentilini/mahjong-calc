@@ -13,6 +13,7 @@ class Hand {
     this.nbDora = options?.nbDora ?? 0
 
     this.yakus = options?.yakus ?? []
+    this.bonuses = options?.bonuses ?? []
   }
 
   get isOpen () {

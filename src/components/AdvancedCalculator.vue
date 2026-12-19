@@ -28,6 +28,10 @@
             <font-awesome-icon :icon="plusIcon" />
             Orfani
           </button>
+          <button :disabled="allBonusTilesSelected" @click="addBonusTile">
+            <font-awesome-icon :icon="plusIcon" />
+            Bonus
+          </button>
         </div>
 
         <div class="combinations-wrapper m-t">
@@ -56,6 +60,36 @@
               @delete="removeOpenedCombination(combination)"
               @touch="touchCombination(combination)"
             />
+          </div>
+
+          <h3 v-if="bonuses.length > 0" class="m-t-2">Fiori e stagioni</h3>
+          <div v-if="bonuses.length > 0" class="bonus-selection__tiles">
+            <div
+              v-for="bonus in bonuses"
+              :key="`${bonus.suit}-${bonus.value}`"
+              :class="{ 'combination--selected': bonus === touchedCombination || bonus === hoveredBonusTile }"
+              class="combination"
+              @mouseenter="hoveredBonusTile = bonus"
+              @mouseleave="hoveredBonusTile = null"
+            >
+              <div
+                class="combination__tiles"
+                @touchstart="onBonusTouchStart"
+                @touchmove="onBonusTouchMove"
+                @touchend="onBonusTouchEnd($event, bonus)"
+              >
+                <mahjong-tile-component :tile="bonus" />
+                <div class="combination__hover-overlay">
+                  <button
+                    :aria-label="`Rimuovi ${getBonusTileLabel(bonus)}`"
+                    @click.stop="removeBonusTile(bonus)"
+                    @touchend.stop.prevent="removeBonusTile(bonus)"
+                  >
+                    <font-awesome-icon :icon="deleteIcon" />
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -181,6 +215,13 @@
     @close="tileSelectionModal = false"
   />
 
+  <tile-selection-modal-component
+    :open="bonusSelectionModal"
+    :tiles="bonusTilesForSelection"
+    @selectTile="selectBonusTile"
+    @close="bonusSelectionModal = false"
+  />
+
   <score-modal-component
     v-if="hand != null"
     :open="scoreModal"
@@ -200,7 +241,7 @@
 
 <script>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faCalculator, faPlus } from '@fortawesome/free-solid-svg-icons'
+import { faCalculator, faPlus, faTrash } from '@fortawesome/free-solid-svg-icons'
 import Hand from './../core/hand'
 import { TileFactory, NumberedTile } from './../core/tile-classes'
 import { CombinationFactory, Orphan, Pair, Quad } from './../core/combination-classes'
@@ -210,6 +251,17 @@ import DoraCounterComponent from './DoraCounter.vue'
 import ScoreModalComponent from './AdvancedCalculatorScoreModal.vue'
 import MahjongTileComponent from './MahjongTile.vue'
 import eventBus from './../event-bus'
+
+const bonusTileOptions = [
+  { key: 'season:spring', label: 'Primavera', tile: TileFactory.create('season', 'spring') },
+  { key: 'season:summer', label: 'Estate', tile: TileFactory.create('season', 'summer') },
+  { key: 'season:autumn', label: 'Autunno', tile: TileFactory.create('season', 'autumn') },
+  { key: 'season:winter', label: 'Inverno', tile: TileFactory.create('season', 'winter') },
+  { key: 'flower:plum', label: 'Fiore di prugno', tile: TileFactory.create('flower', 'plum') },
+  { key: 'flower:orchid', label: 'Orchidea', tile: TileFactory.create('flower', 'orchid') },
+  { key: 'flower:chrysanthemum', label: 'Crisantemo', tile: TileFactory.create('flower', 'chrysanthemum') },
+  { key: 'flower:bamboo', label: 'Bambù', tile: TileFactory.create('flower', 'bamboo') }
+]
 
 export default {
   components: {
@@ -241,14 +293,19 @@ export default {
       waitingTile: null, // winning tile selected by the user
       concealedCombinations: [], // list of the concealed combinations of the player
       openCombinations: [], // list of the open combinations of the player
+      bonuses: [],
       addIsConcealed: true, // indicate if the combination that the user is currently adding is concealed or not
       addType: null, // type of the combination that the user is currently adding (pair, triplet, quad, sequence)
       touchedCombination: null, // keep track of which combination the user touch on mobile
+      hoveredBonusTile: null,
+      bonusTileTouching: false,
       hand: null, // the hand object generate by the user selection (null if the hand is not in a finished state)
       tileSelectionModal: false, // indicate if the tile selection modal is open
+      bonusSelectionModal: false,
       scoreModal: false, // indicate if the score modal is open
       calculateIcon: faCalculator,
       plusIcon: faPlus,
+      deleteIcon: faTrash,
       dummyTile: TileFactory.create('wind', 'east') // dummy tile to map on the preloading section
     }
   },
@@ -303,6 +360,17 @@ export default {
           return { tile: tile.tile, disabled }
         })
       }
+    },
+
+    bonusTilesForSelection () {
+      return bonusTileOptions.map(bonus => {
+        const disabled = this.bonuses.some(tile => tile.suit === bonus.tile.suit && tile.value === bonus.tile.value)
+        return { tile: bonus.tile, disabled }
+      })
+    },
+
+    allBonusTilesSelected () {
+      return this.bonuses.length === bonusTileOptions.length
     },
 
     combinationCounts () {
@@ -425,10 +493,14 @@ export default {
       this.waitingTile = null
       this.concealedCombinations = []
       this.openCombinations = []
+      this.bonuses = []
       this.addIsConcealed = true
       this.addType = null
       this.touchedCombination = null
+      this.hoveredBonusTile = null
+      this.bonusTileTouching = false
       this.hand = null
+      this.bonusSelectionModal = false
     },
 
     addCombination (type) {
@@ -447,6 +519,49 @@ export default {
       }
 
       this.tileSelectionModal = false
+    },
+
+    addBonusTile () {
+      this.bonusSelectionModal = true
+    },
+
+    selectBonusTile ({ suit, value }) {
+      const alreadySelected = this.bonuses.some(tile => tile.suit === suit && tile.value === value)
+      if (alreadySelected) return
+
+      this.bonuses.push(TileFactory.create(suit, value))
+      this.bonusSelectionModal = false
+    },
+
+    onBonusTouchStart () {
+      this.bonusTileTouching = true
+    },
+
+    onBonusTouchMove () {
+      this.bonusTileTouching = false
+    },
+
+    onBonusTouchEnd (event, tile) {
+      if (event.cancelable) event.preventDefault()
+      event.stopPropagation()
+
+      if (this.bonusTileTouching) {
+        setTimeout(() => { this.touchCombination(tile) }, 0)
+        this.bonusTileTouching = false
+      }
+    },
+
+    removeBonusTile (tile) {
+      if (this.touchedCombination === tile) this.touchedCombination = null
+      if (this.hoveredBonusTile === tile) this.hoveredBonusTile = null
+      this.bonusTileTouching = false
+
+      const index = this.bonuses.indexOf(tile)
+      if (index !== -1) this.bonuses.splice(index, 1)
+    },
+
+    getBonusTileLabel (tile) {
+      return bonusTileOptions.find(x => x.tile.suit === tile.suit && x.tile.value === tile.value)?.label ?? 'bonus'
     },
 
     removeConcealedCombination (combination) {
@@ -509,6 +624,7 @@ export default {
         seatWind: this.seatWind,
         winningType: this.winningType,
         nbDora: this.nbDora,
+        bonuses: this.bonuses,
         winningCombinationIndex: this.concealedCombinations.indexOf(winningCombination),
         winningTileIndex: winningCombination.tiles.indexOf(this.waitingTile)
       })
@@ -566,6 +682,15 @@ LAYOUT
   column-gap: calc(var(--gap-size) / 2);
   row-gap: calc(var(--gap-size) / 2);
   flex-wrap: wrap;
+}
+
+.bonus-selection__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--gap-size) / 2);
+  margin: var(--gap-size) 0;
+  padding: calc(var(--gap-size) / 2);
 }
 
 @media (min-width: 960px) {
@@ -633,7 +758,7 @@ COMBINATIONS WRAPPER
 
 @media (min-width: 960px) {
   .combinations-wrapper {
-    min-height: 440px;
+    min-height: min(440px, 63vh);
   }
 }
 
