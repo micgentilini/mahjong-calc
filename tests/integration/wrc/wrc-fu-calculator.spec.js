@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import WrcFuCalculator from '@/core/wrc/wrc-fu-calculator'
 import Hand from '@/core/hand'
 import { Triplet, Pair, Sequence, Quad } from '@/core/combination-classes'
-import { DotTile, CharacterTile, BambooTile, WindTile, DragonTile } from '@/core/tile-classes'
+import { DotTile, CharacterTile, BambooTile, WindTile, DragonTile, FlowerTile, SeasonTile } from '@/core/tile-classes'
 
 const wrcCalculator = new WrcFuCalculator()
 
@@ -24,7 +24,7 @@ test('chiitsoitsu (seven pairs) hand should be 25 fu', () => {
   expect(result.total).toBe(25)
 })
 
-test('hand valid for open pinfu should be 30 fu', () => {
+test('open hand without other fu should only receive the base 20 fu', () => {
   const hand = new Hand({
     concealedCombinations: [
       new Sequence(new CharacterTile(1), new CharacterTile(2), new CharacterTile(3)),
@@ -42,7 +42,32 @@ test('hand valid for open pinfu should be 30 fu', () => {
 
   const result = wrcCalculator.calculate(hand)
 
-  expect(result.total).toBe(30)
+  expect(result.total).toBe(20)
+})
+
+test('each flower or season adds 4 fu, including on chiitoitsu', () => {
+  const hand = new Hand({
+    concealedCombinations: [
+      new Pair(new DotTile(1)),
+      new Pair(new DotTile(2)),
+      new Pair(new DotTile(3)),
+      new Pair(new DotTile(4)),
+      new Pair(new DotTile(5)),
+      new Pair(new DotTile(7)),
+      new Pair(new DotTile(8))
+    ],
+    bonuses: [
+      new FlowerTile('plum'),
+      new FlowerTile('orchid'),
+      new SeasonTile('spring'),
+      new SeasonTile('summer')
+    ]
+  })
+
+  const result = wrcCalculator.calculate(hand)
+
+  expect(result.details.find(x => x.key === 'bonus')).toStrictEqual({ key: 'bonus', fuValue: 4, quantity: 4 })
+  expect(result.total).toBe(41)
 })
 
 describe('given the hand is a pinfu', () => {

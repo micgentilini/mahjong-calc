@@ -1,0 +1,17 @@
+{
+  "flower-season": {
+    "ownFlower": {"han": 1,"yakuman": 0},
+    "flowerBouquet": {"han": 2,"yakuman": 0},
+    "ownSeason": {"han": 1,"yakuman": 0},
+    "seasonBouquet": {"han": 2,"yakuman": 0}
+  },
+  "wind-dragon": {
+    "dragon": {"han": 1,"yakuman": 0},
+    "wind": {"han": 1,"yakuman": 0},
+    "doubleWind": {"han": 2,"yakuman": 0}
+  },
+  "sanankou": {"han": 1,"yakuman": 0},
+  "sanshoku-doujun": {"han": 1,"yakuman": 0},
+  "sanshoku-doukou": {"han": 1,"yakuman": 0},
+  "suuankou": {"han": 2,"yakuman": 0}
+}

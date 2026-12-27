@@ -55,6 +55,6 @@ describe('given the hand is concealed and was won by ron (discard)', () => {
 
   test('should return 10 fu', () => {
     const result = new ClosedRonRule().check(hand)
-    expect(result).toStrictEqual({ key: 'closed ron', fuValue: 10, quantity: 1 })
+    expect(result).toStrictEqual({ key: 'closed ron', quantity: 1 })
   })
 })

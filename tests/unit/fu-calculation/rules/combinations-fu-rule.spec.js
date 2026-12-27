@@ -55,7 +55,7 @@ describe('given the hand have open triplet of simple tile (2 to 8)', () => {
 
   test('should return 2 fu for each one', () => {
     const result = new CombinationsRule().check(hand)
-    expect(result).toStrictEqual([{ key: 'minkou simple', fuValue: 2, quantity: 2 }])
+    expect(result).toStrictEqual([{ key: 'minkou simple', quantity: 2 }])
   })
 })
 
@@ -71,22 +71,22 @@ describe('given the hand have concealed triplet of simple tile (2 to 8)', () => 
   test('should return 4 fu for each one', () => {
     const hand = new Hand({ concealedCombinations, winningType: 'tsumo', winningCombinationIndex: 4, winningTileIndex: 0 })
     const result = new CombinationsRule().check(hand)
-    expect(result).toStrictEqual([{ key: 'ankou simple', fuValue: 4, quantity: 2 }])
+    expect(result).toStrictEqual([{ key: 'ankou simple', quantity: 2 }])
   })
 
   describe('and given the winning tile is part of one of those triplet', () => {
     test('should count as concealed and return 4 fu for it if the hand was won by tsumo', () => {
       const hand = new Hand({ concealedCombinations, winningType: 'tsumo', winningCombinationIndex: 2, winningTileIndex: 0 })
       const result = new CombinationsRule().check(hand)
-      expect(result).toStrictEqual([{ key: 'ankou simple', fuValue: 4, quantity: 2 }])
+      expect(result).toStrictEqual([{ key: 'ankou simple', quantity: 2 }])
     })
 
     test('should count as open and return 2 fu for it if the hand was won by ron', () => {
       const hand = new Hand({ concealedCombinations, winningType: 'ron', winningCombinationIndex: 2, winningTileIndex: 0 })
       const result = new CombinationsRule().check(hand)
       expect(result).toStrictEqual([
-        { key: 'minkou simple', fuValue: 2, quantity: 1 },
-        { key: 'ankou simple', fuValue: 4, quantity: 1 }
+        { key: 'minkou simple', quantity: 1 },
+        { key: 'ankou simple', quantity: 1 }
       ])
     })
   })
@@ -107,7 +107,7 @@ describe('given the hand have open triplet of terminal or honor tile', () => {
 
   test('should return 4 fu for each one', () => {
     const result = new CombinationsRule().check(hand)
-    expect(result).toStrictEqual([{ key: 'minkou non simple', fuValue: 4, quantity: 4 }])
+    expect(result).toStrictEqual([{ key: 'minkou non simple', quantity: 4 }])
   })
 })
 
@@ -123,22 +123,22 @@ describe('given the hand have concealed triplet of terminal or honor tile', () =
   test('should return 8 fu for each one', () => {
     const hand = new Hand({ concealedCombinations, winningType: 'tsumo', winningCombinationIndex: 4, winningTileIndex: 0 })
     const result = new CombinationsRule().check(hand)
-    expect(result).toStrictEqual([{ key: 'ankou non simple', fuValue: 8, quantity: 4 }])
+    expect(result).toStrictEqual([{ key: 'ankou non simple', quantity: 4 }])
   })
 
   describe('and given the winning tile is part of one of those triplet', () => {
     test('should count as concealed and return 8 fu for it if the hand was won by tsumo', () => {
       const hand = new Hand({ concealedCombinations, winningType: 'tsumo', winningCombinationIndex: 0, winningTileIndex: 0 })
       const result = new CombinationsRule().check(hand)
-      expect(result).toStrictEqual([{ key: 'ankou non simple', fuValue: 8, quantity: 4 }])
+      expect(result).toStrictEqual([{ key: 'ankou non simple', quantity: 4 }])
     })
 
     test('should count as open and return 4 fu for it if the hand was won by ron', () => {
       const hand = new Hand({ concealedCombinations, winningType: 'ron', winningCombinationIndex: 0, winningTileIndex: 0 })
       const result = new CombinationsRule().check(hand)
       expect(result).toStrictEqual([
-        { key: 'minkou non simple', fuValue: 4, quantity: 1 },
-        { key: 'ankou non simple', fuValue: 8, quantity: 3 }
+        { key: 'minkou non simple', quantity: 1 },
+        { key: 'ankou non simple', quantity: 3 }
       ])
     })
   })
@@ -159,7 +159,7 @@ describe('given the hand have open quad of simple tile (2 to 8)', () => {
 
   test('should return 8 fu for each one', () => {
     const result = new CombinationsRule().check(hand)
-    expect(result).toStrictEqual([{ key: 'minkan simple', fuValue: 8, quantity: 2 }])
+    expect(result).toStrictEqual([{ key: 'minkan simple', quantity: 2 }])
   })
 })
 
@@ -176,7 +176,7 @@ describe('given the hand have concealed quad of simple tile (2 to 8)', () => {
 
   test('should return 16 fu for each one', () => {
     const result = new CombinationsRule().check(hand)
-    expect(result).toStrictEqual([{ key: 'ankan simple', fuValue: 16, quantity: 2 }])
+    expect(result).toStrictEqual([{ key: 'ankan simple', quantity: 2 }])
   })
 })
 
@@ -195,7 +195,7 @@ describe('given the hand have open quad of terminal or honor tile', () => {
 
   test('should return 16 fu for each one', () => {
     const result = new CombinationsRule().check(hand)
-    expect(result).toStrictEqual([{ key: 'minkan non simple', fuValue: 16, quantity: 4 }])
+    expect(result).toStrictEqual([{ key: 'minkan non simple', quantity: 4 }])
   })
 })
 
@@ -212,6 +212,6 @@ describe('given the hand have concealed quad of terminal or honor tile', () => {
 
   test('should return 32 fu for each one', () => {
     const result = new CombinationsRule().check(hand)
-    expect(result).toStrictEqual([{ key: 'ankan non simple', fuValue: 32, quantity: 4 }])
+    expect(result).toStrictEqual([{ key: 'ankan non simple', quantity: 4 }])
   })
 })

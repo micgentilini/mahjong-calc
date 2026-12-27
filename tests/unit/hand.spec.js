@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { Pair, Triplet, Quad } from '@/core/combination-classes'
-import { DotTile } from '@/core/tile-classes'
+import { DotTile, FlowerTile, SeasonTile } from '@/core/tile-classes'
 import Hand from '@/core/hand'
 
 test('create a hand with all default values', () => {
@@ -15,7 +15,8 @@ test('create a hand with all default values', () => {
     winningCombinationIndex: null,
     winningTileIndex: null,
     yakus: [],
-    nbDora: 0
+    nbDora: 0,
+    bonuses: []
   })
 
   // getters don't work in toMatchObject
@@ -43,7 +44,8 @@ test('create a hand with options', () => {
     winningTileIndex: 0,
     winningType: 'ron',
     nbDora: 1,
-    yakus: ['rinshan kaihou']
+    yakus: ['rinshan kaihou'],
+    bonuses: [new FlowerTile('plum'), new SeasonTile('spring')]
   })
 
   expect(hand).toMatchObject({
@@ -62,7 +64,8 @@ test('create a hand with options', () => {
     winningCombinationIndex: 0,
     winningTileIndex: 0,
     yakus: ['rinshan kaihou'],
-    nbDora: 1
+    nbDora: 1,
+    bonuses: [new FlowerTile('plum'), new SeasonTile('spring')]
   })
 
   // getters don't work in toMatchObject

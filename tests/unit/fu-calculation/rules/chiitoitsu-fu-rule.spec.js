@@ -14,8 +14,6 @@ test('trying to instantiate the rule without chiitoitsuYakuPattern option should
   expect(() => { new ChiitoitsuRule() }).toThrow(expectedError)
   /* eslint-disable no-new */
   expect(() => { new ChiitoitsuRule({}) }).toThrow(expectedError)
-  /* eslint-disable no-new */
-  expect(() => { new ChiitoitsuRule({ fuValue: 50 }) }).toThrow(expectedError)
 })
 
 describe('given the hand is not considered a chiitoitsu (seven pairs)', () => {
@@ -37,16 +35,10 @@ describe('given the hand is not considered a chiitoitsu (seven pairs)', () => {
 describe('given the hand is considered a chiitoitsu (seven pairs)', () => {
   const mockChiitoitsuYakuPattern = { check: () => true }
 
-  test('should return 25 fu by default', () => {
+  test('should return the chiitoitsu key and quantity', () => {
     const context = makeDefaultFuCalculationContext()
     const result = new ChiitoitsuRule({ chiitoitsuYakuPattern: mockChiitoitsuYakuPattern }).check(hand, context)
-    expect(result).toStrictEqual({ key: 'chiitoitsu', fuValue: 25, quantity: 1 })
-  })
-
-  test('should return the fu value corresponding to the rule option', () => {
-    const context = makeDefaultFuCalculationContext()
-    const result = new ChiitoitsuRule({ chiitoitsuYakuPattern: mockChiitoitsuYakuPattern, fuValue: 50 }).check(hand, context)
-    expect(result).toStrictEqual({ key: 'chiitoitsu', fuValue: 50, quantity: 1 })
+    expect(result).toStrictEqual({ key: 'chiitoitsu', quantity: 1 })
   })
 
   test('should stop the process', () => {

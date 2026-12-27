@@ -5,7 +5,6 @@ import { Triplet, Pair, Sequence, Quad } from '@/core/combination-classes'
 import { DotTile } from '@/core/tile-classes'
 
 const sut = new SuuankouYaku()
-const sutWithDoubleYakuman = new SuuankouYaku({ allowDoubleYakuman: true })
 
 test('suuankou (four concealed triplet) invalid hand because there is a sequence', () => {
   const hand = new Hand({
@@ -48,7 +47,7 @@ test('suuankou (four concealed triplet) valid hand with four concealed triplet a
     ]
   })
 
-  expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 0, yakumanValue: 1 })
+  expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 2, yakumanValue: 0 })
 })
 
 test('suuankou (four concealed triplet) valid hand with four concealed quad and a pair', () => {
@@ -62,7 +61,7 @@ test('suuankou (four concealed triplet) valid hand with four concealed quad and 
     ]
   })
 
-  expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 0, yakumanValue: 1 })
+  expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 2, yakumanValue: 0 })
 })
 
 test('suuankou (four concealed triplet) valid hand with a mix of four concealed triplet/quad and a pair', () => {
@@ -76,10 +75,10 @@ test('suuankou (four concealed triplet) valid hand with a mix of four concealed 
     ]
   })
 
-  expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 0, yakumanValue: 1 })
+  expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 2, yakumanValue: 0 })
 })
 
-test('suuankou (four concealed triplet) valid hand with a single wait count as a double yakuman', () => {
+test('suuankou (four concealed triplet) valid hand with a single wait', () => {
   const hand = new Hand({
     concealedCombinations: [
       new Pair(new DotTile(5)),
@@ -93,8 +92,7 @@ test('suuankou (four concealed triplet) valid hand with a single wait count as a
     winningTileIndex: 0
   })
 
-  expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 0, yakumanValue: 1 })
-  expect(sutWithDoubleYakuman.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 0, yakumanValue: 2 })
+  expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 2, yakumanValue: 0 })
 })
 
 describe('given the winning tile was part of one of the ankou (concealed triplet)', () => {
@@ -108,7 +106,7 @@ describe('given the winning tile was part of one of the ankou (concealed triplet
 
   test('should count as a suuankou (four concealed triplet) if the hand was won by tsumo (self-draw)', () => {
     const hand = new Hand({ concealedCombinations, winningType: 'tsumo', winningCombinationIndex: 0, winningTileIndex: 0 })
-    expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 0, yakumanValue: 1 })
+    expect(sut.check(hand)).toStrictEqual({ key: 'suuankou', hanValue: 2, yakumanValue: 0 })
   })
 
   test('should not be eligible for suuankou (four concealed triplet) if the hand was won by ron (discard)', () => {

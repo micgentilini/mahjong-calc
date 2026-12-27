@@ -56,6 +56,7 @@ function createHanCalculator (options) {
     new HanCalculation.ChuurenPoutouYaku({ allowDoubleYakuman: options.allowDoubleYakuman }),
     new HanCalculation.DaisangenYaku(),
     new HanCalculation.DaisuushiiYaku({ allowDoubleYakuman: options.allowDoubleYakuman }),
+    new HanCalculation.FlowerSeasonYaku(),
     new HanCalculation.HaiteiRaoyueYaku(),
     new HanCalculation.HonitsuYaku(),
     new HanCalculation.HonroutouYaku(),
@@ -85,7 +86,7 @@ function createHanCalculator (options) {
     new HanCalculation.TenhouYaku(),
     new HanCalculation.ToitoiYaku(),
     new HanCalculation.TsuuiisouYaku(),
-    new HanCalculation.YakuhaiYaku()
+    new HanCalculation.WindDragonYaku()
   ]
 
   if (options.allowOpenRiichi) yakuList.push(new HanCalculation.OpenRiichiYaku({ ronAsYakuman: false }))

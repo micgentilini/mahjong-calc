@@ -2,9 +2,29 @@ import { expect, test } from 'vitest'
 import WrcHanCalculator from '@/core/wrc/wrc-han-calculator'
 import Hand from '@/core/hand'
 import { Triplet, Pair, Sequence, Quad, Orphan } from '@/core/combination-classes'
-import { DotTile, CharacterTile, BambooTile, WindTile, DragonTile } from '@/core/tile-classes'
+import { DotTile, CharacterTile, BambooTile, WindTile, DragonTile, FlowerTile, SeasonTile } from '@/core/tile-classes'
 
 const wrcCalculator = new WrcHanCalculator()
+
+test('own flower and own season each grant 1 han', () => {
+  const hand = new Hand({
+    concealedCombinations: [
+      new Sequence(new DotTile(1), new DotTile(2), new DotTile(3)),
+      new Sequence(new DotTile(4), new DotTile(5), new DotTile(6)),
+      new Triplet(new BambooTile(7)),
+      new Triplet(new CharacterTile(8)),
+      new Pair(new DotTile(9))
+    ],
+    winningType: 'ron',
+    seatWind: 'east',
+    bonuses: [new FlowerTile('plum'), new SeasonTile('spring')]
+  })
+
+  const result = wrcCalculator.calculate(hand)
+
+  expect(result.han).toBe(2)
+  expect(result.details.map(x => x.key)).toStrictEqual(['own flower', 'own season'])
+})
 
 test('open tanyao should be valid', () => {
   const hand = new Hand({
@@ -117,11 +137,11 @@ test('single double yakuman are still count as 1 yakuman', () => {
   const result = wrcCalculator.calculate(hand)
 
   expect(result.han).toBeNull()
-  expect(result.yakuman).toBe(3)
+  expect(result.yakuman).toBe(2)
   expect(result.details.filter(x => x.key === 'daisangen')).toStrictEqual([{ key: 'daisangen', hanValue: 0, yakumanValue: 1 }])
   expect(result.details.filter(x => x.key === 'tsuuiisou')).toStrictEqual([{ key: 'tsuuiisou', hanValue: 0, yakumanValue: 1 }])
-  expect(result.details.filter(x => x.key === 'suuankou')).toStrictEqual([{ key: 'suuankou', hanValue: 0, yakumanValue: 1 }])
-  expect(result.details.length).toBe(3)
+  expect(result.details.filter(x => x.key === 'suuankou')).toStrictEqual([])
+  expect(result.details.length).toBe(2)
 })
 
 test('test case 1', () => {

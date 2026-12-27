@@ -1,5 +1,45 @@
 import { expect, test } from 'vitest'
-import { WindTile, DragonTile, DotTile, BambooTile, CharacterTile, NumberedTile, HonorTile, Tile, TileFactory } from '@/core/tile-classes'
+import { WindTile, DragonTile, DotTile, BambooTile, CharacterTile, FlowerTile, SeasonTile, BonusTile, NumberedTile, HonorTile, Tile, TileFactory } from '@/core/tile-classes'
+
+// ---------------------
+// flower tile tests
+// ---------------------
+var flowerTile = new FlowerTile('plum')
+test('flower tile name', function () {
+  expect(flowerTile.flower).toBe('plum')
+})
+test('flower tile is a tile', function () {
+  expect(flowerTile instanceof Tile).toBeTruthy()
+})
+test('flower tile is a bonus tile', function () {
+  expect(flowerTile instanceof BonusTile).toBeTruthy()
+})
+test('flower tile is not a numbered tile', function () {
+  expect(flowerTile instanceof NumberedTile).toBeFalsy()
+})
+test('flower tile is not terminal', function () {
+  expect(flowerTile.isTerminal()).toBeFalsy()
+})
+
+// ---------------------
+// season tile tests
+// ---------------------
+var seasonTile = new SeasonTile('spring')
+test('season tile name', function () {
+  expect(seasonTile.season).toBe('spring')
+})
+test('season tile is a tile', function () {
+  expect(seasonTile instanceof Tile).toBeTruthy()
+})
+test('season tile is a bonus tile', function () {
+  expect(seasonTile instanceof BonusTile).toBeTruthy()
+})
+test('season tile is not a numbered tile', function () {
+  expect(seasonTile instanceof NumberedTile).toBeFalsy()
+})
+test('season tile is not terminal', function () {
+  expect(seasonTile.isTerminal()).toBeFalsy()
+})
 
 // ---------------------
 // dragon tile tests
@@ -123,4 +163,12 @@ test('tile factory create dot tile', function () {
 test('tile factory create character tile', function () {
   var tile = TileFactory.create('character', 6)
   expect(tile instanceof CharacterTile && tile.value === 6).toBeTruthy()
+})
+test('tile factory create flower tile', function () {
+  var tile = TileFactory.create('flower', 'orchid')
+  expect(tile instanceof FlowerTile && tile.flower === 'orchid').toBeTruthy()
+})
+test('tile factory create season tile', function () {
+  var tile = TileFactory.create('season', 'winter')
+  expect(tile instanceof SeasonTile && tile.season === 'winter').toBeTruthy()
 })

@@ -21,6 +21,20 @@ test('should support rule returning a fu info object', () => {
   expect(result.details).toStrictEqual([{ key: 'test', fuValue: 1, quantity: 1 }])
 })
 
+test('should load the fu value from the fu configuration by key', () => {
+  const rules = [{ check: () => ({ key: 'win', quantity: 1 }) }]
+  const result = new FuCalculator(rules).calculate(hand)
+
+  expect(result.details).toStrictEqual([{ key: 'win', fuValue: 20, quantity: 1 }])
+  expect(result.total).toBe(20)
+})
+
+test('should throw when a rule has no configured or explicit fu value', () => {
+  const rules = [{ check: () => ({ key: 'unknown', quantity: 1 }) }]
+
+  expect(() => new FuCalculator(rules).calculate(hand)).toThrow('unknown')
+})
+
 test('should support rule returning an array of fu info', () => {
   const rules = [
     { check: () => ({ key: 'test', fuValue: 1, quantity: 1 }) },

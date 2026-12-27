@@ -8,6 +8,7 @@ import ChuurenPoutouYaku from './../han-calculation/yakus/chuuren-poutou-yaku'
 import DaisangenYaku from './../han-calculation/yakus/daisangen-yaku'
 import DaisuushiiYaku from './../han-calculation/yakus/daisuushii-yaku'
 import DoubleRiichiYaku from './../han-calculation/yakus/double-riichi-yaku'
+import FlowerSeasonYaku from './../han-calculation/fund_yakus/flower-season-yaku'
 import HaiteiRaoyueYaku from './../han-calculation/yakus/haitei-raoyue-yaku'
 import HonitsuYaku from './../han-calculation/yakus/honitsu-yaku'
 import HonroutouYaku from './../han-calculation/yakus/honroutou-yaku'
@@ -36,7 +37,7 @@ import TanyaoYaku from './../han-calculation/yakus/tanyao-yaku'
 import TenhouYaku from './../han-calculation/yakus/tenhou-yaku'
 import ToitoiYaku from './../han-calculation/yakus/toitoi-yaku'
 import TsuuiisouYaku from './../han-calculation/yakus/tsuuiisou-yaku'
-import YakuhaiYaku from './../han-calculation/fund_yakus/yakuhai-yaku'
+import WindDragonYaku from './../han-calculation/fund_yakus/wind-dragon-yaku'
 
 import HanCalculator from './../han-calculation/han-calculator'
 
@@ -52,6 +53,7 @@ class WrcHanCalculator extends HanCalculator {
       new ChuurenPoutouYaku({ allowDoubleYakuman: false }),
       new DaisangenYaku(),
       new DaisuushiiYaku({ allowDoubleYakuman: false }),
+      new FlowerSeasonYaku(),
       new HaiteiRaoyueYaku(),
       new HonitsuYaku(),
       new HonroutouYaku(),
@@ -81,7 +83,7 @@ class WrcHanCalculator extends HanCalculator {
       new TenhouYaku(),
       new ToitoiYaku(),
       new TsuuiisouYaku(),
-      new YakuhaiYaku()
+      new WindDragonYaku()
     ], {
       stackableYakuman: true
     })

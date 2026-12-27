@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import SanshokuDoujunYaku from '@/core/han-calculation/yakus/sanshoku-doujun-yaku'
+import SanshokuDoujunYaku from '@/core/han-calculation/fund_yakus/sanshoku-doujun-yaku'
 import Hand from '@/core/hand'
 import { Triplet, Pair, Sequence } from '@/core/combination-classes'
 import { DotTile, CharacterTile, BambooTile } from '@/core/tile-classes'

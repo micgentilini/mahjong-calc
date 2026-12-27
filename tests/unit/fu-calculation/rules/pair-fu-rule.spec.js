@@ -74,7 +74,7 @@ describe('given the pair is the round wind', () => {
 
   test('should return 2 fu', () => {
     const result = new PairRule().check(hand)
-    expect(result).toStrictEqual({ key: 'pair', fuValue: 2, quantity: 1 })
+    expect(result).toStrictEqual({ key: 'pair', quantity: 1 })
   })
 })
 
@@ -83,7 +83,7 @@ describe('given the pair is the seat wind', () => {
 
   test('should return 2 fu', () => {
     const result = new PairRule().check(hand)
-    expect(result).toStrictEqual({ key: 'pair', fuValue: 2, quantity: 1 })
+    expect(result).toStrictEqual({ key: 'pair', quantity: 1 })
   })
 })
 
@@ -92,12 +92,12 @@ describe('given the pair is both the round and seat wind', () => {
 
   test('should return 4 fu by default', () => {
     const result = new PairRule().check(hand)
-    expect(result).toStrictEqual({ key: 'pair', fuValue: 2, quantity: 2 })
+    expect(result).toStrictEqual({ key: 'pair', quantity: 2 })
   })
 
   test('should return 2 fu if the stackable rule option is set to false', () => {
     const result = new PairRule({ stackable: false }).check(hand)
-    expect(result).toStrictEqual({ key: 'pair', fuValue: 2, quantity: 1 })
+    expect(result).toStrictEqual({ key: 'pair', quantity: 1 })
   })
 })
 
@@ -106,7 +106,7 @@ describe('given the pair is a green dragon', () => {
 
   test('should return 2 fu', () => {
     const result = new PairRule().check(hand)
-    expect(result).toStrictEqual({ key: 'pair', fuValue: 2, quantity: 1 })
+    expect(result).toStrictEqual({ key: 'pair', quantity: 1 })
   })
 })
 
@@ -115,7 +115,7 @@ describe('given the pair is a red dragon', () => {
 
   test('should return 2 fu', () => {
     const result = new PairRule().check(hand)
-    expect(result).toStrictEqual({ key: 'pair', fuValue: 2, quantity: 1 })
+    expect(result).toStrictEqual({ key: 'pair', quantity: 1 })
   })
 })
 
@@ -124,6 +124,6 @@ describe('given the pair is a white dragon', () => {
 
   test('should return 2 fu', () => {
     const result = new PairRule().check(hand)
-    expect(result).toStrictEqual({ key: 'pair', fuValue: 2, quantity: 1 })
+    expect(result).toStrictEqual({ key: 'pair', quantity: 1 })
   })
 })

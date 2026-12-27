@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest'
-import YakuhaiYaku from '@/core/han-calculation/fund_yakus/yakuhai-yaku'
+import WindDragonYaku from '@/core/han-calculation/fund_yakus/wind-dragon-yaku'
 import Hand from '@/core/hand'
 import { Triplet, Pair, Quad, Sequence } from '@/core/combination-classes'
 import { DotTile, BambooTile, DragonTile, WindTile } from '@/core/tile-classes'
 
-const sut = new YakuhaiYaku()
+const sut = new WindDragonYaku()
 
 test('chun yakuhai (red dragon triplet) valid hand', () => {
   const hand = new Hand({
