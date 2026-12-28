@@ -1,5 +1,6 @@
 import { Triplet, Quad } from '../../combination-classes'
 import { NumberedTile } from '../../tile-classes'
+import fundYakus from '../fund_yaku.json'
 
 /**
  * San Shoku Doukou (Tre Tris Uguali)<br><br>
@@ -14,6 +15,7 @@ class SanshokuDokouYaku {
   /** @override */
   check (hand) {
     const storedPons = {}
+    const values = fundYakus['sanshoku-doukou']
 
     for (const combination of hand.combinations) {
       if (combination instanceof Triplet || combination instanceof Quad) {
@@ -24,7 +26,9 @@ class SanshokuDokouYaku {
 
           storedPons[tile.number]++
 
-          if (storedPons[tile.number] === 3) return { key: 'sanshoku doukou', hanValue: 1, yakumanValue: 0 }
+          if (storedPons[tile.number] === 3) {
+            return { key: 'sanshoku doukou', hanValue: values.han, yakumanValue: values.yakuman }
+          }
         }
       }
     }
