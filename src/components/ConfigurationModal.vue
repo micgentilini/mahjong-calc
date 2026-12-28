@@ -158,26 +158,6 @@
       </div>
 
       <div class="btn-groups with-labels m-t">
-        <label>Renhou Value:</label>
-        <div class="btn-group">
-          <button
-            :class="{ active: ruleset.options.renhouValue === 'mangan' }"
-            :disabled="readOnly"
-            @click="changeOption('renhouValue', 'mangan')"
-          >
-            Mangan
-          </button>
-          <button
-            :class="{ active: ruleset.options.renhouValue === 'yakuman' }"
-            :disabled="readOnly"
-            @click="changeOption('renhouValue', 'yakuman')"
-          >
-            Yakuman
-          </button>
-        </div>
-      </div>
-
-      <div class="btn-groups with-labels m-t">
         <label>Kazoe Yakuman Value:</label>
         <div class="btn-group">
           <button

@@ -1,5 +1,6 @@
 import { Triplet, Quad } from './../../combination-classes'
 import { DragonTile } from './../../tile-classes'
+import maxiYakus from '../maxi_yaku.json'
 
 /**
  * Dai Sangen (Big Three Dragons)<br><br>
@@ -7,7 +8,7 @@ import { DragonTile } from './../../tile-classes'
  * A hand with a triplet or quad of each type of dragon tile<br><br>
  *
  * Must be concealed: no<br>
- * Yakuman: 1
+ * Yakuman: 2
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
@@ -17,7 +18,7 @@ class DaisangenYaku {
   check ({ combinations }) {
     const nbOfDragonPonOrKan = combinations.filter(x => (x instanceof Triplet || x instanceof Quad) && x.tiles[0] instanceof DragonTile).length
 
-    if (nbOfDragonPonOrKan === 3) return { key: 'daisangen', hanValue: 0, yakumanValue: 1 }
+    if (nbOfDragonPonOrKan === 3) return { key: 'daisangen', hanValue: maxiYakus.daisangen.han, yakumanValue: maxiYakus.daisangen.yakuman }
   }
 }
 

@@ -162,7 +162,7 @@
 
         <dora-counter-component v-model="nbDora" />
 
-        <h2><span>Special Cases</span></h2>
+        <h2><span>Casi Speciali</span></h2>
 
         <div class="btn-group-column">
           <button
@@ -177,7 +177,7 @@
             :disabled="!tenhouChiihouRenhouAvailable"
             @click="toggleSpecialCase('firstTurn')"
           >
-            Tenhou / Chiihou / Renhou
+            Uscita degli Dei
           </button>
           <button
             :class="{ active: specialCases.includes('rinshan') }"

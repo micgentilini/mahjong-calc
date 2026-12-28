@@ -11,7 +11,6 @@ const options = {
   allowDoubleYakuman: false,
   allowOpenTanyao: true,
   allowDoubleWindFu: true,
-  renhouValue: 'mangan',
   kiriageMangan: false,
 
   // optional yaku

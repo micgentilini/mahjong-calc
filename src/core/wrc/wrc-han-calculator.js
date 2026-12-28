@@ -1,12 +1,11 @@
 import ChankanYaku from './../han-calculation/winner_yakus/chankan-yaku'
 import ChantaYaku from './../han-calculation/yakus/chanta-yaku'
-import ChiihouYaku from './../han-calculation/yakus/chiihou-yaku'
 import ChiitoitsuYaku from './../han-calculation/winner_yakus/chiitoitsu-yaku'
 import ChinitsuYaku from './../han-calculation/winner_yakus/chinitsu-yaku'
 import ChinroutouYaku from './../han-calculation/yakus/chinroutou-yaku'
-import ChuurenPoutouYaku from './../han-calculation/yakus/chuuren-poutou-yaku'
-import DaisangenYaku from './../han-calculation/yakus/daisangen-yaku'
-import DaisuushiiYaku from './../han-calculation/yakus/daisuushii-yaku'
+import ChuurenPoutouYaku from './../han-calculation/maxi_yakus/chuuren-poutou-yaku'
+import DaisangenYaku from './../han-calculation/maxi_yakus/daisangen-yaku'
+import DaisuushiiShousuushiiYaku from './../han-calculation/maxi_yakus/daisuushii-shousuushii-yaku'
 import DoubleRiichiYaku from './../han-calculation/yakus/double-riichi-yaku'
 import FlowerSeasonYaku from './../han-calculation/fund_yakus/flower-season-yaku'
 import HaiteiRaoyueYaku from './../han-calculation/winner_yakus/haitei-raoyue-yaku'
@@ -17,10 +16,9 @@ import IipeikouYaku from './../han-calculation/yakus/iipeikou-yaku'
 import IppatsuYaku from './../han-calculation/yakus/ippatsu-yaku'
 import SnakeYaku from './../han-calculation/fund_yakus/snake-yaku'
 import JunchanYaku from './../han-calculation/yakus/junchan-yaku'
-import KokushiMusouYaku from './../han-calculation/yakus/kokushi-musou-yaku'
+import KokushiMusouYaku from './../han-calculation/maxi_yakus/kokushi-musou-yaku'
 import MenzenTsumoYaku from './../han-calculation/winner_yakus/menzen-tsumo-yaku'
 import PinfuYaku from './../han-calculation/yakus/pinfu-yaku'
-import RenhouYaku from './../han-calculation/yakus/renhou-yaku'
 import RiichiYaku from './../han-calculation/yakus/riichi-yaku'
 import RinshanKaihouYaku from './../han-calculation/winner_yakus/rinshan-kaihou-yaku'
 import RyanpeikouYaku from './../han-calculation/yakus/ryanpeikou-yaku'
@@ -31,10 +29,9 @@ import TerminalHonorTripletsYaku from './../han-calculation/fund_yakus/terminal-
 import EqualStairsYaku from './../han-calculation/fund_yakus/equal-stairs-yaku'
 import SanshokuDoukouYaku from './../han-calculation/fund_yakus/sanshoku-doukou-yaku'
 import ShousangenYaku from './../han-calculation/yakus/shousangen-yaku'
-import ShousuushiiYaku from './../han-calculation/yakus/shousuushii-yaku'
-import SuukantsuYaku from './../han-calculation/yakus/suukantsu-yaku'
+import SuukantsuYaku from './../han-calculation/maxi_yakus/suukantsu-yaku'
 import TanyaoYaku from './../han-calculation/winner_yakus/tanyao-yaku'
-import TenhouYaku from './../han-calculation/yakus/tenhou-yaku'
+import TenhouChiihouRenhouYaku from './../han-calculation/maxi_yakus/tenhou-chiihou-renhou-yaku'
 import ToitoiYaku from './../han-calculation/winner_yakus/toitoi-yaku'
 import TsuuiisouYaku from './../han-calculation/yakus/tsuuiisou-yaku'
 import WindDragonYaku from './../han-calculation/fund_yakus/wind-dragon-yaku'
@@ -46,13 +43,13 @@ class WrcHanCalculator extends HanCalculator {
     super([
       new ChankanYaku(),
       new ChantaYaku(),
-      new ChiihouYaku(),
+      new TenhouChiihouRenhouYaku(),
       new ChiitoitsuYaku(),
       new ChinitsuYaku(),
       new ChinroutouYaku(),
       new ChuurenPoutouYaku({ allowDoubleYakuman: false }),
       new DaisangenYaku(),
-      new DaisuushiiYaku({ allowDoubleYakuman: false }),
+      new DaisuushiiShousuushiiYaku({ allowDoubleYakuman: false }),
       new FlowerSeasonYaku(),
       new HaiteiRaoyueYaku(),
       new HonitsuYaku(),
@@ -64,7 +61,6 @@ class WrcHanCalculator extends HanCalculator {
       new KokushiMusouYaku({ allowDoubleYakuman: false }),
       new MenzenTsumoYaku(),
       new PinfuYaku(),
-      new RenhouYaku({ hanValue: 5 }),
       new RiichiYaku(),
       new DoubleRiichiYaku(),
       new IppatsuYaku(),
@@ -77,10 +73,8 @@ class WrcHanCalculator extends HanCalculator {
       new EqualStairsYaku(),
       new SanshokuDoukouYaku(),
       new ShousangenYaku(),
-      new ShousuushiiYaku(),
       new SuukantsuYaku(),
       new TanyaoYaku({ allowOpen: true }),
-      new TenhouYaku(),
       new ToitoiYaku(),
       new TsuuiisouYaku(),
       new WindDragonYaku()

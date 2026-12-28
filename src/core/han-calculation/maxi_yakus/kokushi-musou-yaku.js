@@ -1,25 +1,22 @@
 import { Pair, Orphan } from './../../combination-classes'
 import { HonorTile } from './../../tile-classes'
+import maxiYakus from '../maxi_yaku.json'
 
 /**
  * Kokushi Musou (Thirteen Orphans)<br><br>
  *
  * A hand with one of each dragon, wind and 1 and 9 of each suit, plus an other tile to make a pair<br>
- * Worth two yakuman if the hand was waiting on 13 different tiles (Kokushi Musou 13 men machi)<br><br>
+ * Worth two yakuman<br><br>
  *
  * Must be concealed: yes<br>
- * Yakuman: 1 / 2 (Waiting on 13 different tiles)
+ * Yakuman: 2
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
  */
 class KokushiMusouYaku {
-  constructor (options) {
-    this.allowDoubleYakuman = options?.allowDoubleYakuman ?? false
-  }
-
   /** @override */
-  check ({ concealedCombinations, winningCombination }) {
+  check ({ concealedCombinations }) {
     const nbOfPair = concealedCombinations.filter(x => x instanceof Pair).length
     if (nbOfPair === 0) return
 
@@ -37,9 +34,7 @@ class KokushiMusouYaku {
 
     if (nbOfValidDistinctTile !== 13) return
 
-    const yakumanValue = winningCombination instanceof Pair && this.allowDoubleYakuman ? 2 : 1
-
-    return { key: 'kokushi musou', hanValue: 0, yakumanValue }
+    return { key: 'kokushi musou', hanValue: 0, yakumanValue: maxiYakus['kokushi-musou'].yakuman }
   }
 }
 

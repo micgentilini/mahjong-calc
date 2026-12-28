@@ -9,7 +9,6 @@ const defaultInfo = {
   allowDoubleYakuman: true,
   allowOpenTanyao: true,
   allowDoubleWindFu: true,
-  renhouValue: 'yakuman',
   kiriageMangan: true,
 
   // optional yaku
@@ -49,13 +48,13 @@ function createHanCalculator (options) {
   const yakuList = [
     new HanCalculation.ChankanYaku(),
     new HanCalculation.ChantaYaku(),
-    new HanCalculation.ChiihouYaku(),
+    new HanCalculation.TenhouChiihouRenhouYaku(),
     new HanCalculation.ChiitoitsuYaku(),
     new HanCalculation.ChinitsuYaku(),
     new HanCalculation.ChinroutouYaku(),
     new HanCalculation.ChuurenPoutouYaku({ allowDoubleYakuman: options.allowDoubleYakuman }),
     new HanCalculation.DaisangenYaku(),
-    new HanCalculation.DaisuushiiYaku({ allowDoubleYakuman: options.allowDoubleYakuman }),
+    new HanCalculation.DaisuushiiShousuushiiYaku({ allowDoubleYakuman: options.allowDoubleYakuman }),
     new HanCalculation.FlowerSeasonYaku(),
     new HanCalculation.HaiteiRaoyueYaku(),
     new HanCalculation.HonitsuYaku(),
@@ -67,7 +66,6 @@ function createHanCalculator (options) {
     new HanCalculation.KokushiMusouYaku({ allowDoubleYakuman: options.allowDoubleYakuman }),
     new HanCalculation.MenzenTsumoYaku(),
     new HanCalculation.PinfuYaku(),
-    new HanCalculation.RenhouYaku(mapYakuValue(options.renhouValue)),
     new HanCalculation.RiichiYaku(),
     new HanCalculation.DoubleRiichiYaku(),
     new HanCalculation.IppatsuYaku(),
@@ -80,10 +78,8 @@ function createHanCalculator (options) {
     new HanCalculation.EqualStairsYaku(),
     new HanCalculation.SanshokuDoukouYaku(),
     new HanCalculation.ShousangenYaku(),
-    new HanCalculation.ShousuushiiYaku(),
     new HanCalculation.SuukantsuYaku(),
     new HanCalculation.TanyaoYaku({ allowOpen: options.allowOpenTanyao }),
-    new HanCalculation.TenhouYaku(),
     new HanCalculation.ToitoiYaku(),
     new HanCalculation.TsuuiisouYaku(),
     new HanCalculation.WindDragonYaku()
@@ -101,10 +97,4 @@ function craetePointCalculator (options) {
     kazoeYakumanAsSanbaiman: options.kazoeYakumanAsSanbaiman,
     kiriageMangan: options.kiriageMangan
   })
-}
-
-function mapYakuValue (value) {
-  if (value === 'mangan') return { hanValue: 5, yakumanValue: 0 }
-  else if (value === 'yakuman') return { hanValue: 0, yakumanValue: 1 }
-  throw new Error(`Can't map [${value}] yaku value`)
 }

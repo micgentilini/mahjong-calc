@@ -5,38 +5,19 @@ class PointCalculator {
   }
 
   calculate (hand, fu, han, yakuman) {
-    if (yakuman > 0) return getPointForYakuman(hand, yakuman)
-    return getPointFromManualCalculation(hand, fu, han)
+    if (yakuman > 0) return getPointForYakuman(yakuman)
+    return getPointFromManualCalculation(fu, han)
   }
 }
 
-function getPointForYakuman (hand, yakuman) {
-  return multiplyBy(yakuman, multiplyBy(4, (getPointForMangan(hand))))
+function getPointForYakuman (yakuman) {
+  return { dealer: yakuman * 1000, nonDealer: yakuman * 1000 }
 }
 
-function getPointForMangan (hand) {
-  if (hand.seatWind === 'east' && hand.winningType === 'tsumo') return { nonDealer: 4000 }
-  if (hand.seatWind === 'east' && hand.winningType === 'ron') return { discard: 12000 }
-  if (hand.seatWind !== 'east' && hand.winningType === 'tsumo') return { dealer: 4000, nonDealer: 2000 }
-  if (hand.seatWind !== 'east' && hand.winningType === 'ron') return { discard: 8000 }
-}
-
-function getPointFromManualCalculation (hand, fu, han) {
+function getPointFromManualCalculation (fu, han) {
   const basicPoints = Math.min(fu * Math.pow(2, han), 1000)
   
   return { dealer: (basicPoints), nonDealer: (basicPoints) }
-}
-
-function multiplyBy (factor, source) {
-  if (source.discard != null) {
-    return { discard: source.discard * factor }
-  }
-
-  if (source.nonDealer != null && source.dealer == null) {
-    return { nonDealer: source.nonDealer * factor }
-  }
-
-  return { dealer: source.dealer * factor, nonDealer: source.nonDealer * factor }
 }
 
 export default PointCalculator

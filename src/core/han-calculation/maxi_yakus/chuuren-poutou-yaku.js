@@ -1,13 +1,14 @@
 import { NumberedTile } from './../../tile-classes'
+import maxiYakus from '../maxi_yaku.json'
 
 /**
  * Chuuren Poutou (Nine Gates)<br><br>
  *
  * A hand with (1-1-1-2-3-4-5-6-7-8-9-9-9) of the same suit and an other tile of the same suit<br>
- * Worth two yakuman if the hand was waiting on nine different tiles (Junsei Chuuren Poutou)<br><br>
+ * Worth three yakuman<br><br>
  *
  * Must be concealed: yes<br>
- * Yakuman: 1 / 2 (Waiting on nine different tiles)
+ * Yakuman: 3
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
@@ -36,9 +37,7 @@ class ChuurenPoutouYaku {
 
     numbers[concealedCombinations[winningCombinationIndex].tiles[winningTileIndex].number]--
 
-    const yakumanValue = containsAllChuurenPoutouNumbers(numbers) && this.allowDoubleYakuman ? 2 : 1
-
-    return { key: 'chuuren poutou', hanValue: 0, yakumanValue }
+    return { key: 'chuuren poutou', hanValue: 0, yakumanValue: maxiYakus['chuuren-poutou'].yakuman }
   }
 }
 
