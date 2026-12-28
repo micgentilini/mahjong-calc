@@ -1,4 +1,5 @@
-import { Pair } from './../../combination-classes'
+import { Pair } from '../../combination-classes'
+import winnerYakus from '../winner_yaku.json'
 
 /**
  * Chiitoitsu (seven pairs) yaku pattern<br><br>
@@ -6,7 +7,6 @@ import { Pair } from './../../combination-classes'
  * A hand consisting of seven pairs<br><br>
  *
  * Must be concealed: yes<br>
- * Han: 2
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
@@ -19,7 +19,10 @@ class ChiitoitsuYaku {
       return agg
     }, 0)
 
-    if (nbPair === 7) return { key: 'chiitoitsu', hanValue: 2, yakumanValue: 0 }
+    if (nbPair === 7) {
+      const values = winnerYakus.chiitoitsu
+      return { key: 'chiitoitsu', hanValue: values.han, yakumanValue: values.yakuman }
+    }
   }
 }
 

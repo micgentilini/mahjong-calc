@@ -5,7 +5,7 @@
 export { default as ChankanYaku } from './yakus/chankan-yaku'
 export { default as ChantaYaku } from './yakus/chanta-yaku'
 export { default as ChiihouYaku } from './yakus/chiihou-yaku'
-export { default as ChiitoitsuYaku } from './yakus/chiitoitsu-yaku'
+export { default as ChiitoitsuYaku } from './winner_yakus/chiitoitsu-yaku'
 export { default as ChinitsuYaku } from './yakus/chinitsu-yaku'
 export { default as ChinroutouYaku } from './yakus/chinroutou-yaku'
 export { default as ChuurenPoutouYaku } from './yakus/chuuren-poutou-yaku'

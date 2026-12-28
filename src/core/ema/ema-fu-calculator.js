@@ -7,7 +7,7 @@ import CombinationsRule from '../fu-calculation/rules/combinations-fu-rule'
 import ClosedRonRule from '../fu-calculation/rules/closed-ron-fu-rule'
 import ChiitoitsuRule from '../fu-calculation/rules/chiitoitsu-fu-rule'
 
-import ChiitoitsuYaku from '../han-calculation/yakus/chiitoitsu-yaku'
+import ChiitoitsuYaku from '../han-calculation/winner_yakus/chiitoitsu-yaku'
 
 class EmaFuCalculator extends FuCalculator {
   constructor () {
