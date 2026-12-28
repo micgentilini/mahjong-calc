@@ -33,13 +33,7 @@
                 :key="index"
               >
                 <td>
-                  {{ titleCase(detail.japaneseRomanizedName) }}
-                  <div
-                    v-if="detail.japaneseRomanizedName !== detail.localizedName"
-                    class="localized-name"
-                  >
-                    {{ titleCase(detail.localizedName) }}
-                  </div>
+                  {{ titleCase(detail.localizedName) }}
                 </td>
                 <td class="txt-right">
                   {{ detail.value }}
@@ -79,13 +73,7 @@
                 :key="index"
               >
                 <td>
-                  {{ titleCase(detail.japaneseRomanizedName) }}
-                  <div
-                    v-if="detail.japaneseRomanizedName !== detail.localizedName"
-                    class="localized-name"
-                  >
-                    {{ titleCase(detail.localizedName) }}
-                  </div>
+                  {{ titleCase(detail.localizedName) }}
                 </td>
                 <td class="txt-right">
                   {{ detail.value }}
@@ -160,7 +148,6 @@ export default {
             total: hanCalculation.yakuman,
             details: hanCalculation.details.map(x => ({
               localizedName: t(mapYakuTranslationKey(x.key)),
-              japaneseRomanizedName: t(mapYakuTranslationKey(x.key), 'jp'),
               value: x.yakumanValue
             }))
           }
@@ -172,7 +159,6 @@ export default {
             total: hanCalculation.han,
             details: hanCalculation.details.map(x => ({
               localizedName: t(mapYakuTranslationKey(x.key)),
-              japaneseRomanizedName: t(mapYakuTranslationKey(x.key), 'jp'),
               value: x.hanValue
             }))
           },
@@ -202,12 +188,6 @@ function mapYakuTranslationKey (key) {
 }
 
 .score-layout h2 span { white-space: nowrap; }
-
-.score-layout .localized-name {
-  font-size: smaller;
-  margin-top: 0.5em;
-  font-style: italic;
-}
 
 @media (min-width: 960px) {
   .score-layout {

@@ -21,8 +21,7 @@ const seasons = Object.values(seasonsBySeat)
  * Proprio Fiore e Bouquet<br><br>
  * 
  * Il proprio Fiore o la propria Stagione danno diritto ad 1 Han<br>
- * L’insieme dei 4 Fiori o delle 4 Stagioni dà diritto ad 1 Han<br>
- * Questa combinazione include lo yaku del proprio Fiore o Stagione<br>
+ * L’insieme dei 4 Fiori o delle 4 Stagioni dà diritto a 2 Han<br>
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation

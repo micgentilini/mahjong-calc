@@ -24,17 +24,7 @@ function getPointForMangan (hand) {
 function getPointFromManualCalculation (hand, fu, han) {
   const basicPoints = Math.min(fu * Math.pow(2, han), 1000)
   
-  if (hand.seatWind === 'east') {
-    return { dealer: roundToTheTens(basicPoints * 2), nonDealer: roundToTheTens(basicPoints * 2) }
-  }
-
-  if (hand.seatWind !== 'east') {
-    return { dealer: roundToTheTens(basicPoints * 2), nonDealer: roundToTheTens(basicPoints) }
-  }
-}
-
-function roundToTheTens (value) {
-  return Math.round(value / 10) * 10
+  return { dealer: (basicPoints), nonDealer: (basicPoints) }
 }
 
 function multiplyBy (factor, source) {

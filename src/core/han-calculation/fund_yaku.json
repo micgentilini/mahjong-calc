@@ -11,7 +11,12 @@
     "doubleWind": {"han": 2,"yakuman": 0}
   },
   "sanankou": {"han": 1,"yakuman": 0},
-  "sanshoku-doujun": {"han": 1,"yakuman": 0},
+  "equal-stairs": {
+    "3StairMixedSuits": {"han": 1,"yakuman": 0},
+    "3StairSameSuit": {"han": 2,"yakuman": 0},
+    "4StairMixedSuits": {"han": 2,"yakuman": 0},
+    "4StairSameSuit": {"han": 4,"yakuman": 0}
+  },
   "sanshoku-doukou": {"han": 1,"yakuman": 0},
   "suuankou": {"han": 2,"yakuman": 0}
 }
