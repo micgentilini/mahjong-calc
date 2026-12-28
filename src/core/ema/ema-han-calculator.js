@@ -15,7 +15,7 @@ import HonroutouYaku from '../han-calculation/yakus/honroutou-yaku'
 import HouteiRaoyuiYaku from '../han-calculation/yakus/houtei-raoyui-yaku'
 import IipeikouYaku from '../han-calculation/yakus/iipeikou-yaku'
 import IppatsuYaku from '../han-calculation/yakus/ippatsu-yaku'
-import IttsuuYaku from '../han-calculation/yakus/ittsuu-yaku'
+import SnakeYaku from '../han-calculation/fund_yakus/snake-yaku'
 import JunchanYaku from '../han-calculation/yakus/junchan-yaku'
 import KokushiMusouYaku from '../han-calculation/yakus/kokushi-musou-yaku'
 import MenzenTsumoYaku from '../han-calculation/yakus/menzen-tsumo-yaku'
@@ -59,7 +59,7 @@ class EmaHanCalculator extends HanCalculator {
       new HonroutouYaku(),
       new HouteiRaoyuiYaku(),
       new IipeikouYaku(),
-      new IttsuuYaku(),
+      new SnakeYaku(),
       new JunchanYaku(),
       new KokushiMusouYaku({ allowDoubleYakuman: false }),
       new MenzenTsumoYaku(),

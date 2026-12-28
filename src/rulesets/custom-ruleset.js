@@ -62,7 +62,7 @@ function createHanCalculator (options) {
     new HanCalculation.HonroutouYaku(),
     new HanCalculation.HouteiRaoyuiYaku(),
     new HanCalculation.IipeikouYaku(),
-    new HanCalculation.IttsuuYaku(),
+    new HanCalculation.SnakeYaku(),
     new HanCalculation.JunchanYaku(),
     new HanCalculation.KokushiMusouYaku({ allowDoubleYakuman: options.allowDoubleYakuman }),
     new HanCalculation.MenzenTsumoYaku(),

@@ -24,5 +24,11 @@
     "3StairSameSuit": {"han": 2,"yakuman": 0},
     "4StairMixedSuits": {"han": 2,"yakuman": 0},
     "4StairSameSuit": {"han": 4,"yakuman": 0}
+  },
+  "snake": {
+    "mixed": {"han": 1,"yakuman": 0},
+    "pure": {"han": 2,"yakuman": 0},
+    "chainedMixed": {"han": 2,"yakuman": 0},
+    "chainedPure": {"han": 3,"yakuman": 0}
   }
 }
