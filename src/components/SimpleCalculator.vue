@@ -1,23 +1,5 @@
 <template>
   <div class="container simple-calculator">
-    <div class="btn-group m-b">
-      <button :class="{ active: winningType === 'tsumo' }" @click="winningType = 'tsumo'">
-        Tsumo
-      </button>
-      <button :class="{ active: winningType === 'ron' }" @click="winningType = 'ron'">
-        Ron
-      </button>
-    </div>
-
-    <div class="btn-group m-b">
-      <button :class="{ active: isDealer }" @click="isDealer = true">
-        Dealer
-      </button>
-      <button :class="{ active: !isDealer }" @click="isDealer = false">
-        Non Dealer
-      </button>
-    </div>
-
     <div class="grid">
       <label>Punti di Combinazione (Fu):</label>
       <input v-model="fu" type="number" step="1">
@@ -55,8 +37,6 @@
 
   <score-modal-component
     :open="scoreModal"
-    :winning-type="winningType"
-    :dealer="isDealer"
     :han="parsedHan"
     :fu="parsedFu"
     :yakuman="parsedYakuman"
@@ -87,8 +67,6 @@ export default {
 
   setup (props) {
     const scoreModal = ref(false)
-    const winningType = ref('tsumo')
-    const isDealer = ref(true)
     const han = ref('0')
     const fu = ref('0')
     const yakuman = ref('0')
@@ -101,8 +79,6 @@ export default {
     })
 
     const reset = () => {
-      winningType.value = 'tsumo'
-      isDealer.value = true
       han.value = 0
       fu.value = 0
       yakuman.value = 0
@@ -125,8 +101,6 @@ export default {
     })
 
     return {
-      winningType,
-      isDealer,
       han,
       fu,
       yakuman,

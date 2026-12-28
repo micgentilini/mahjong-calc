@@ -128,18 +128,9 @@ export default {
 
       const fuCalculation = isYakuman ? null : props.ruleset.fuCalculator.calculate(props.hand)
 
-      const point = props.ruleset.pointCalculator.calculate(props.hand, fuCalculation?.total, hanCalculation.han, hanCalculation.yakuman)
+      const point = props.ruleset.pointCalculator.calculate(fuCalculation?.total, hanCalculation.han, hanCalculation.yakuman)
 
-      let summary = ''
-      if (props.hand.winningType === 'ron') {
-        summary = formatNumber(point.discard) + ' points'
-      } else {
-        if (props.hand.seatWind === 'east') {
-          summary = formatNumber(point.nonDealer) + ' points from all players'
-        } else {
-          summary = formatNumber(point.nonDealer) + ' / ' + formatNumber(point.dealer) + ' points'
-        }
-      }
+      const summary = formatNumber(point) + ' punti'
 
       if (isYakuman) {
         return {

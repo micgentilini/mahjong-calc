@@ -18,7 +18,6 @@
 </template>
 
 <script>
-import Hand from '@/core/hand'
 import ModalBaseComponent from '@/components/ModalBase.vue'
 import formatNumber from '@/filters/format-number'
 import { computed } from 'vue'
@@ -31,14 +30,6 @@ export default {
   props: {
     open: {
       type: Boolean,
-      required: true
-    },
-    dealer: {
-      type: Boolean,
-      required: true
-    },
-    winningType: {
-      type: String,
       required: true
     },
     han: {
@@ -66,20 +57,9 @@ export default {
       if (props.han == null && props.yakuman == null) return null // no yaku hand
 
       const isYakuman = props.yakuman !== 0
-      const hand = new Hand({
-        winningType: props.winningType,
-        seatWind: props.dealer ? 'east' : 'south'
-      })
-      const point = props.ruleset.pointCalculator.calculate(hand, props.fu, props.han, props.yakuman)
+      const point = props.ruleset.pointCalculator.calculate(props.fu, props.han, props.yakuman)
 
-      let summary = ''
-      if (props.winningType === 'ron') {
-        summary = formatNumber(point.discard) + ' points'
-      } else if (props.dealer) {
-        summary = formatNumber(point.nonDealer) + ' points from all players'
-      } else {
-        summary = formatNumber(point.nonDealer) + ' / ' + formatNumber(point.dealer) + ' points'
-      }
+      const summary = formatNumber(point) + ' punti'
 
       if (isYakuman) {
         return {

@@ -49,9 +49,9 @@
               @touch="touchCombination(combination)"
             />
           </div>
-          <h3 v-if="openCombinations.length > 0" :class="{ 'm-t-2': concealedCombinations.length > 0 }">Sul Tavolo</h3>
+          <h3 v-if="openCombinations.length > 0" :class="{ 'm-t-2': concealedCombinations.length > 0 }">Sul Tavolo (Scoperto)</h3>
 
-          <div v-if="openCombinations.length > 0"class="combination-group">
+          <div v-if="openCombinations.length > 0" class="combination-group">
             <mahjong-combination-component
               v-for="(combination, index) in openCombinations"
               :key="'combination.opened.' + index"
@@ -96,13 +96,16 @@
 
       <div class="main-layout__general-info">
         <h2 class="no-mobile">
-          <span>Configurations</span>
+          <span>Mahjong</span>
         </h2>
 
         <div class="btn-group">
-          <button :class="{ active: winningType === 'tsumo' }" :disabled="!tsumoAvailable" @click="winningType = 'tsumo'"> Ultima Pescata (Tsumo)</button>
-          <button :class="{ active: winningType === 'ron' }" @click="winningType = 'ron'"> Ultima da Scarto (Ron)</button>
+          <button :class="{ active: winningType === 'tsumo' }" :disabled="!tsumoAvailable" @click="winningType = 'tsumo'"> Mahjong Pescato (Tsumo)</button>
+          <button :class="{ active: winningType === 'ron' }" @click="winningType = 'ron'"> Mahjong da Scarto (Ron)</button>
+          <button :class="{ active: winningType === null }" disabled @click="winningType = null">No Mahjong</button>
         </div>
+
+        <h2><span>Riichi</span></h2>
 
         <div class="btn-groups m-t">
           <div class="btn-group">
@@ -152,7 +155,7 @@
             <div class="btn-group">
               <button :class="{ active: seatWind === 'east' }" @click="seatWind = 'east'">Est</button>
               <button :class="{ active: seatWind === 'south' }" @click="seatWind = 'south'">Sud</button>
-              <button :class="{ active: seatWind === 'west' }"@click="seatWind = 'west'">West</button>
+              <button :class="{ active: seatWind === 'west' }" @click="seatWind = 'west'">West</button>
               <button :class="{ active: seatWind === 'north' }" @click="seatWind = 'north'">Nord</button>
             </div>
           </div>

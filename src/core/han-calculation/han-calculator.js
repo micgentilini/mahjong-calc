@@ -66,7 +66,7 @@ class HanCalculator {
       details.push({ key: 'dora', hanValue: hand.nbDora, yakumanValue: 0 })
     }
 
-    return { details, han: han > 0 ? han : null, yakuman: null }
+    return { details, han: han, yakuman: null }
   }
 }
 
