@@ -27,6 +27,7 @@ import RyanpeikouYaku from './../han-calculation/yakus/ryanpeikou-yaku'
 import RyuuiisouYaku from './../han-calculation/yakus/ryuuiisou-yaku'
 import AnkouYaku from './../han-calculation/fund_yakus/ankou-yaku'
 import SankantsuYaku from './../han-calculation/yakus/sankantsu-yaku'
+import TerminalHonorTripletsYaku from './../han-calculation/fund_yakus/terminal-honor-triplets-yaku'
 import EqualStairsYaku from './../han-calculation/fund_yakus/equal-stairs-yaku'
 import SanshokuDoukouYaku from './../han-calculation/fund_yakus/sanshoku-doukou-yaku'
 import ShousangenYaku from './../han-calculation/yakus/shousangen-yaku'
@@ -72,6 +73,7 @@ class WrcHanCalculator extends HanCalculator {
       new RyuuiisouYaku(),
       new AnkouYaku(),
       new SankantsuYaku(),
+      new TerminalHonorTripletsYaku(),
       new EqualStairsYaku(),
       new SanshokuDoukouYaku(),
       new ShousangenYaku(),

@@ -10,6 +10,10 @@
     "wind": {"han": 1,"yakuman": 0},
     "doubleWind": {"han": 2,"yakuman": 0}
   },
+  "terminal-honor-triplets": {
+    "three": {"han": 1,"yakuman": 0},
+    "four": {"han": 2,"yakuman": 0}
+  },
   "ankou": {
     "three": {"han": 1,"yakuman": 0},
     "four": {"han": 2,"yakuman": 0}

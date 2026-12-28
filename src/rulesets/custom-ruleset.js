@@ -76,6 +76,7 @@ function createHanCalculator (options) {
     new HanCalculation.RyuuiisouYaku(),
     new HanCalculation.AnkouYaku(),
     new HanCalculation.SankantsuYaku(),
+    new HanCalculation.TerminalHonorTripletsYaku(),
     new HanCalculation.EqualStairsYaku(),
     new HanCalculation.SanshokuDoukouYaku(),
     new HanCalculation.ShousangenYaku(),
