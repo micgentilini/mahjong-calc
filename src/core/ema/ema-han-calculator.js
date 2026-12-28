@@ -25,13 +25,12 @@ import RiichiYaku from '../han-calculation/yakus/riichi-yaku'
 import RinshanKaihouYaku from '../han-calculation/yakus/rinshan-kaihou-yaku'
 import RyanpeikouYaku from '../han-calculation/yakus/ryanpeikou-yaku'
 import RyuuiisouYaku from '../han-calculation/yakus/ryuuiisou-yaku'
-import SanankouYaku from '../han-calculation/fund_yakus/sanankou-yaku'
+import AnkouYaku from '../han-calculation/fund_yakus/ankou-yaku'
 import SankantsuYaku from '../han-calculation/yakus/sankantsu-yaku'
 import EqualStairsYaku from '../han-calculation/fund_yakus/equal-stairs-yaku'
 import SanshokuDoukouYaku from '../han-calculation/fund_yakus/sanshoku-doukou-yaku'
 import ShousangenYaku from '../han-calculation/yakus/shousangen-yaku'
 import ShousuushiiYaku from '../han-calculation/yakus/shousuushii-yaku'
-import SuuankouYaku from '../han-calculation/fund_yakus/suuankou-yaku'
 import SuukantsuYaku from '../han-calculation/yakus/suukantsu-yaku'
 import TanyaoYaku from '../han-calculation/yakus/tanyao-yaku'
 import TenhouYaku from '../han-calculation/yakus/tenhou-yaku'
@@ -71,13 +70,12 @@ class EmaHanCalculator extends HanCalculator {
       new RinshanKaihouYaku(),
       new RyanpeikouYaku({ allowOpen: false }),
       new RyuuiisouYaku(),
-      new SanankouYaku(),
+      new AnkouYaku(),
       new SankantsuYaku(),
       new EqualStairsYaku(),
       new SanshokuDoukouYaku(),
       new ShousangenYaku(),
       new ShousuushiiYaku(),
-      new SuuankouYaku({ allowDoubleYakuman: false }),
       new SuukantsuYaku(),
       new TanyaoYaku({ allowOpen: true }),
       new TenhouYaku(),
