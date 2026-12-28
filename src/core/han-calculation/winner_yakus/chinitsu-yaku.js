@@ -1,19 +1,19 @@
-import { HonorTile } from './../../tile-classes'
+import { HonorTile } from '../../tile-classes'
+import winnerYakus from '../winner_yaku.json'
 
 /**
  * Chinitsu (full flush) yaku pattern<br><br>
  *
- * A hand with tiles from only one suit<br><br>
+ * A hand with tiles from only one suit.<br><br>
  *
- * Must be concealed: no<br>
- * Han: 6 (concealed) / 5 (open)
+ * Must be concealed: no<br><br>
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
  */
 class ChinitsuYaku {
   /** @override */
-  check ({ combinations, isOpen }) {
+  check ({ combinations }) {
     let suit = null
 
     for (const combination of combinations) {
@@ -28,7 +28,8 @@ class ChinitsuYaku {
       }
     }
 
-    return { key: 'chinitsu', hanValue: isOpen ? 5 : 6, yakumanValue: 0 }
+    const values = winnerYakus.chinitsu
+    return { key: 'chinitsu', hanValue: values.han, yakumanValue: values.yakuman }
   }
 }
 

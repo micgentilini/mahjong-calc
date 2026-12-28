@@ -1,19 +1,19 @@
-import { HonorTile } from './../../tile-classes'
+import { HonorTile } from '../../tile-classes'
+import winnerYakus from '../winner_yaku.json'
 
 /**
  * Honitsu (half flush) yaku pattern<br><br>
  *
- * A hand with tiles from only one suit plus honor tiles<br><br>
+ * A hand with tiles from only one suit plus honor tiles.<br><br>
  *
- * Must be concealed: no<br>
- * Han: 3 (concealed) / 2 (open)
+ * Must be concealed: no<br><br>
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
  */
 class HonitsuYaku {
   /** @override */
-  check ({ combinations, isOpen }) {
+  check ({ combinations }) {
     let nbHonorTile = 0
     let suit = null
 
@@ -29,9 +29,10 @@ class HonitsuYaku {
       }
     }
 
-    if (nbHonorTile === 0) return // would be a chinitsu (full flush) instead
+    if (nbHonorTile === 0) return
 
-    return { key: 'honitsu', hanValue: isOpen ? 2 : 3, yakumanValue: 0 }
+    const values = winnerYakus.honitsu
+    return { key: 'honitsu', hanValue: values.han, yakumanValue: values.yakuman }
   }
 }
 

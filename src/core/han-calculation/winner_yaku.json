@@ -1,3 +1,9 @@
 {
-  "chiitoitsu": {"han": 2,"yakuman": 0}
+  "chiitoitsu": {"han": 2,"yakuman": 0},
+  "toitoi": {"han": 1,"yakuman": 0},
+  "tanyao": {"han": 1,"yakuman": 0},
+  "menzen-tsumo": {"han": 1,"yakuman": 0},
+  "honitsu": {"han": 1,"yakuman": 0},
+  "chinitsu": {"han": 3,"yakuman": 0},
+  "rinshan-kaihou": {"han": 1,"yakuman": 0}
 }

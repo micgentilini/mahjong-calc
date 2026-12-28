@@ -1,4 +1,5 @@
-import { HonorTile } from './../../tile-classes'
+import { HonorTile } from '../../tile-classes'
+import winnerYakus from '../winner_yaku.json'
 
 /**
  * Tanyao (all simples) yaku pattern<br><br>
@@ -6,7 +7,6 @@ import { HonorTile } from './../../tile-classes'
  * A hand consisting only of suit tiles 2-8 (without terminal or honor tiles)<br><br>
  *
  * Must be concealed : no (some rules say yes)<br>
- * Han : 1
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
@@ -30,7 +30,8 @@ class TanyaoYaku {
       }
     }
 
-    return { key: 'tanyao', hanValue: 1, yakumanValue: 0 }
+    const values = winnerYakus.tanyao
+    return { key: 'tanyao', hanValue: values.han, yakumanValue: values.yakuman }
   }
 }
 

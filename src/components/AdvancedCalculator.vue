@@ -184,7 +184,7 @@
             :disabled="!rinshanAvailable"
             @click="toggleSpecialCase('rinshan')"
           >
-            Rinshan Kaihou
+            Pescato sul tetto
           </button>
           <button
             :class="{ active: specialCases.includes('chankan') }"
@@ -423,7 +423,8 @@ export default {
     },
 
     rinshanAvailable () {
-      return this.winningType === 'tsumo' && this.combinationCounts.quad > 0
+      const hasFlowerOrSeason = this.bonuses.some(tile => tile.suit === 'flower' || tile.suit === 'season')
+      return this.winningType === 'tsumo' && (this.combinationCounts.quad > 0 || hasFlowerOrSeason)
     },
 
     haiteiHouteiAvailable () {

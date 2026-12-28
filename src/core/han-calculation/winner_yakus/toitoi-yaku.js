@@ -1,12 +1,12 @@
-import { Triplet, Quad } from './../../combination-classes'
+import { Triplet, Quad } from '../../combination-classes'
+import winnerYakus from '../winner_yaku.json'
 
 /**
  * Toitoi (all pons) yaku pattern<br><br>
-
+ *
  * A hand with four pons/kans and one pair.<br><br>
  *
  * Must be concealed: no<br>
- * Han: 2
  *
  * @implements HanCalculation.Yaku
  * @memberof HanCalculation
@@ -19,7 +19,10 @@ class ToitoiYaku {
       return agg
     }, 0)
 
-    if (nbPonOrKan === 4) return { key: 'toitoi', hanValue: 2, yakumanValue: 0 }
+    if (nbPonOrKan === 4) {
+      const values = winnerYakus.toitoi
+      return { key: 'toitoi', hanValue: values.han, yakumanValue: values.yakuman }
+    }
   }
 }
 
