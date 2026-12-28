@@ -102,7 +102,7 @@
         <div class="btn-group">
           <button :class="{ active: winningType === 'tsumo' }" :disabled="!tsumoAvailable" @click="winningType = 'tsumo'"> Mahjong Pescato (Tsumo)</button>
           <button :class="{ active: winningType === 'ron' }" @click="winningType = 'ron'"> Mahjong da Scarto (Ron)</button>
-          <button :class="{ active: winningType === null }" disabled @click="winningType = null">No Mahjong</button>
+          <button :class="{ active: winningType === 'no_mahjong' }" @click="winningType = 'no_mahjong'">No Mahjong</button>
         </div>
 
         <h2><span>Riichi</span></h2>
@@ -316,12 +316,14 @@ export default {
   computed: {
     canCalculatePoint () {
       const counts = this.combinationCounts
-      return this.waitingTile != null &&
-       (
-         (counts.pair === 7 && counts.normal === 0 && counts.orphan === 0) ||
-         (counts.pair === 1 && counts.orphan === 12 && counts.normal === 0) ||
-         (counts.pair === 1 && counts.normal === 4 && counts.orphan === 0)
-       )
+      const hasWinningTile = this.waitingTile != null
+      const isNoMahjong = this.winningType === 'no_mahjong'
+      const validHandShape =
+        (counts.pair === 7 && counts.normal === 0 && counts.orphan === 0) ||
+        (counts.pair === 1 && counts.orphan === 12 && counts.normal === 0) ||
+        (counts.pair === 1 && counts.normal === 4 && counts.orphan === 0)
+
+      return (validHandShape && hasWinningTile) || isNoMahjong
     },
 
     availableTiles () {
