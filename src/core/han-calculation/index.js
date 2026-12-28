@@ -2,7 +2,7 @@
  * @namespace HanCalculation
  */
 
-export { default as ChankanYaku } from './yakus/chankan-yaku'
+export { default as ChankanYaku } from './winner_yakus/chankan-yaku'
 export { default as ChantaYaku } from './yakus/chanta-yaku'
 export { default as ChiihouYaku } from './yakus/chiihou-yaku'
 export { default as ChiitoitsuYaku } from './winner_yakus/chiitoitsu-yaku'
@@ -13,10 +13,10 @@ export { default as DaisangenYaku } from './yakus/daisangen-yaku'
 export { default as DaisuushiiYaku } from './yakus/daisuushii-yaku'
 export { default as DoubleRiichiYaku } from './yakus/double-riichi-yaku'
 export { default as FlowerSeasonYaku } from './fund_yakus/flower-season-yaku'
-export { default as HaiteiRaoyueYaku } from './yakus/haitei-raoyue-yaku'
+export { default as HaiteiRaoyueYaku } from './winner_yakus/haitei-raoyue-yaku'
 export { default as HonitsuYaku } from './winner_yakus/honitsu-yaku'
-export { default as HonroutouYaku } from './yakus/honroutou-yaku'
-export { default as HouteiRaoyuiYaku } from './yakus/houtei-raoyui-yaku'
+export { default as HonroutouYaku } from './winner_yakus/honroutou-yaku'
+export { default as HouteiRaoyuiYaku } from './winner_yakus/houtei-raoyui-yaku'
 export { default as IipeikouYaku } from './yakus/iipeikou-yaku'
 export { default as IppatsuYaku } from './yakus/ippatsu-yaku'
 export { default as SnakeYaku } from './fund_yakus/snake-yaku'

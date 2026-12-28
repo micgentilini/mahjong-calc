@@ -170,7 +170,7 @@
             :disabled="!haiteiHouteiAvailable"
             @click="toggleSpecialCase('lastTile')"
           >
-            Haitei Raoyue / Houtei Raoyui
+            Ultimo Scarto / Ultima Pedina
           </button>
           <button
             :class="{ active: specialCases.includes('firstTurn') }"
@@ -191,7 +191,7 @@
             :disabled="!chankanAvailable"
             @click="toggleSpecialCase('chankan')"
           >
-            Chankan
+            Pezzo Rubato
           </button>
         </div>
       </div>

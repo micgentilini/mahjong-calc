@@ -5,5 +5,12 @@
   "menzen-tsumo": {"han": 1,"yakuman": 0},
   "honitsu": {"han": 1,"yakuman": 0},
   "chinitsu": {"han": 3,"yakuman": 0},
-  "rinshan-kaihou": {"han": 1,"yakuman": 0}
+  "rinshan-kaihou": {
+    "default": {"han": 1,"yakuman": 0},
+    "fiveDot": {"han": 2,"yakuman": 0}
+  },
+  "chankan": {"han": 1,"yakuman": 0},
+  "honroutou": {"han": 1,"yakuman": 0},
+  "haitei-raoyue": {"han": 1,"yakuman": 0},
+  "houtei-raoyui": {"han": 1,"yakuman": 0}
 }

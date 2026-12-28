@@ -12,10 +12,13 @@ import winnerYakus from '../winner_yaku.json'
  */
 class RinshanKaihouYaku {
   /** @override */
-  check ({ yakus }) {
+  check ({ yakus, winningTile }) {
     if (yakus.includes('rinshan kaihou')) {
-      const values = winnerYakus['rinshan-kaihou']
-      return { key: 'rinshan kaihou', hanValue: values.han, yakumanValue: values.yakuman }
+      const isFiveDot = winningTile?.suit === 'dot' && winningTile.number === 5
+      const valueKey = isFiveDot ? 'fiveDot' : 'default'
+      const values = winnerYakus['rinshan-kaihou'][valueKey]
+      const key = isFiveDot ? 'rinshan kaihou five dots' : 'rinshan kaihou'
+      return { key, hanValue: values.han, yakumanValue: values.yakuman }
     }
   }
 }
